@@ -67,7 +67,7 @@
 
     <view class="canvas-card">
       <view class="card-heading">
-        <view>
+        <view class="card-heading-copy">
           <text class="card-title">点的投影变换</text>
           <text class="card-caption">H₂ 高于 A 点；一次变换时随 V₁ 同步旋转，二次变换时单独旋转</text>
         </view>

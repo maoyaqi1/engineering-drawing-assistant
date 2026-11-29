@@ -270,6 +270,17 @@
 **规则**：登录页分享路径必须为 `/pages/home/home`；不得恢复为
 `/pages/index/index`。`pages/index/index` 自身的分享仍可回到点投影或其他当前模式。
 
+## 投影变换 WXSS 兼容补丁冻结：2026-11-30 v2.0.2
+
+**范围**：`pages/projection-transform/projection-transform.wxml` 的卡片标题类名、
+对应 WXSS 选择器和 `scripts/projection-transform-check.cjs`。
+
+**基线**：`student-product-2026-11-30-v2.0.2`，产品版本 `v2.0.2`，上游
+`v2.0.1`。完整发布记录见 `docs/freeze-v2.0.2-2026-11-30.md`。
+
+**规则**：投影变换页组件 WXSS 不得使用标签、ID 或属性选择器；卡片标题容器必须
+使用 `card-heading-copy` 类选择器。修改后必须通过投影变换专项和全量检查。
+
 ## 探索模块（不冻结）
 
 以下模块处于探索阶段，不在 v0.6.2 的版本记录中，**不属于冻结范围**，也不作为版本基线的一部分：

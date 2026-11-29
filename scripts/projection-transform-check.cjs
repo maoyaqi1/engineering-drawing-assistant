@@ -91,6 +91,11 @@ suite.check(point && point.route
 suite.section('2. 页面结构与投影展开控制');
 const wxml = read('pages/projection-transform/projection-transform.wxml');
 const wxss = read('pages/projection-transform/projection-transform.wxss');
+suite.check(wxml.includes('<view class="card-heading-copy">'),
+  '卡片标题容器使用类选择器');
+suite.check(wxss.includes('.card-heading-copy')
+  && !wxss.includes('.card-heading > view:first-child'),
+'组件 WXSS 不使用标签或伪类复合选择器');
 [
   'data-mode="single"',
   'data-mode="double"',

@@ -170,7 +170,7 @@
   padding: 2px 5px 0;
 }
 
-.card-heading > view:first-child {
+.card-heading-copy {
   display: flex;
   flex: 1;
   flex-direction: column;
