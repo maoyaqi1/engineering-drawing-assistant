@@ -12,9 +12,11 @@ const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 const appJson = JSON.parse(read(ROOT + '/app.json'));
 const pages = appJson.pages || [];
 const noop = () => {};
+const navigationTitles = [];
 global.wx = {
   navigateTo: noop, redirectTo: noop, reLaunch: noop, switchTab: noop, navigateBack: noop,
-  setNavigationBarTitle: noop, showToast: noop, showModal: noop, getStorageSync: () => '', setStorageSync: noop,
+  setNavigationBarTitle: (options) => navigationTitles.push(options && options.title),
+  showToast: noop, showModal: noop, getStorageSync: () => '', setStorageSync: noop,
   getWindowInfo: () => ({ windowWidth: 375, windowHeight: 812, pixelRatio: 3, safeArea: { bottom: 812 } }),
   createSelectorQuery: () => ({ select: () => ({ fields: () => ({ exec: (cb) => cb([null]) }) }) }),
   cloud: { init: noop, callFunction: async () => ({ result: { ok: true } }) }
@@ -53,6 +55,12 @@ for (const rel of withShare) {
     if (rel === 'pages/login/login.js') {
       check('A4.1 登录页分享进入课程首页',
         info.path === '/pages/home/home', String(info.path));
+    }
+    if (rel === 'pages/login/login.js') {
+      if (typeof page.onShow === 'function') page.onShow.call({});
+      check('A4.2 登录页显示时恢复产品标题',
+        navigationTitles.includes('工程制图学习助手'),
+        navigationTitles.join(','));
     }
     const hasTimeline = typeof page.onShareTimeline === 'function';
     check('A5 ' + rel + ' 未启用朋友圈分享', !hasTimeline);

@@ -1,5 +1,6 @@
 const api = require('../../utils/api.js');
 const app = getApp();
+const LOGIN_PAGE_TITLE = '工程制图学习助手';
 
 // 微信登录入口。协议勾选、登录请求和跳转只负责客户端流程；
 // 服务端 login 仍会按 openid 恢复/创建用户，并返回是否已完成实名资料。
@@ -22,6 +23,14 @@ Page({
       return;
     }
     this.setData({ loading: false, error: '' });
+  },
+
+  onShow() {
+    // 从动态设置标题的页面重定向回登录页时，部分微信运行环境会保留旧标题。
+    // 登录页每次显示时显式恢复，确保不会显示“点的三面投影”等上一页标题。
+    if (typeof wx !== 'undefined' && wx.setNavigationBarTitle) {
+      wx.setNavigationBarTitle({ title: LOGIN_PAGE_TITLE });
+    }
   },
 
   // 转发给好友：页面实现本方法后，右上角菜单的「转发」才可用（微信平台机制）。
