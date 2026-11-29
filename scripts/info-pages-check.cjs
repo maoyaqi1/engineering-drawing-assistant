@@ -111,7 +111,7 @@ suite.check(productInfo.features.map((item) => item.split('：')[0]).join('|')
 '主要功能分类完整且顺序固定');
 suite.check(productInfo.versionHighlights.some((item) => item.includes('七章课程结构'))
   && productInfo.versionHighlights.some((item) => item.includes('视频号讲解')),
-'当前版本更新摘要与 v2.0.0 发布重点一致');
+'当前版本更新摘要与 v2.0.x 产品主线一致');
 
 suite.section('3. 联系渠道不虚构');
 suite.equal(productInfo.contactChannels.length, 3, '保留三个真实联系渠道');

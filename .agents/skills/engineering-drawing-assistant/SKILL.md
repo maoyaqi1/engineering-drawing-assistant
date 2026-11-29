@@ -42,10 +42,10 @@ metadata:
 
 **v0.6.2 = 提交 `aaf75d0`** 是当时冻结的版本，也是本规范的范围基准；自该提交起冻结模块必须保持零改动（改动只允许两种情形，见下节）。
 
-当前正式发布目标为 **`v2.0.0`**，学生端产品基线标识为
-`student-product-2026-11-29`。版本定位与发布门禁见
-`docs/freeze-v2.0.0-2026-11-29.md`；文件完整性见
-`docs/freeze-student-product-2026-11-29.sha256`。
+当前正式发布补丁为 **`v2.0.1`**，学生端产品基线标识为
+`student-product-2026-11-29-v2.0.1`。版本定位与发布门禁见
+`docs/freeze-v2.0.1-2026-11-29.md`；文件完整性见
+`docs/freeze-student-product-2026-11-29-v2.0.1.sha256`。
 
 ## 冻结模块
 
@@ -105,6 +105,7 @@ metadata:
 - references/frozen-modules.md：冻结模块清单与处置规则。
 - references/projection-transform-freeze.md：投影变换 `projection-transform-2026-11-26` 冻结范围、行为基线与变更门禁。
 - `docs/freeze-v2.0.0-2026-11-29.md`：`v2.0.0` 正式发布定位、功能范围、验证证据与发布门禁。
+- `docs/freeze-v2.0.1-2026-11-29.md`：`v2.0.1` 登录分享入口修复与发布门禁。
 - references/testing.md：各模块人工/真机回归清单。
 - references/ai-teacher.md：AI 教师知识库、Prompt、环境变量与部署规则。
 - references/git-workflow.md：Git 流程、基准版本与安全检查。

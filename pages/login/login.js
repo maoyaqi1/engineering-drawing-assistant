@@ -29,7 +29,7 @@ Page({
   onShareAppMessage() {
     return {
       title: '工程制图学习助手 · 让空间投影看得见',
-      path: '/pages/index/index'
+      path: '/pages/home/home'
     };
   },
 

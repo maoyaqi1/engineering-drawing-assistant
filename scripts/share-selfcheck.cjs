@@ -50,6 +50,10 @@ for (const rel of withShare) {
     check('A3 ' + rel + ' 分享标题含登录页标题与副标题', titleOk, String(info.title));
     const p = String(info.path || '').replace(/^\//, '');
     check('A4 ' + rel + ' 分享 path 指向已注册页面', pages.includes(p), String(info.path));
+    if (rel === 'pages/login/login.js') {
+      check('A4.1 登录页分享进入课程首页',
+        info.path === '/pages/home/home', String(info.path));
+    }
     const hasTimeline = typeof page.onShareTimeline === 'function';
     check('A5 ' + rel + ' 未启用朋友圈分享', !hasTimeline);
   }
