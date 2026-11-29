@@ -1,0 +1,5 @@
+# Treat CRLF as a normal line ending for whitespace checks on Windows.
+* whitespace=cr-at-eol
+# Preserve the existing Windows CRLF files without renormalizing every line.
+docs/交接说明.md -text
+.gitignore -text

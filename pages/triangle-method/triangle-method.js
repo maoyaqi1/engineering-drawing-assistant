@@ -4,6 +4,7 @@
 // 本页只在同一次绘制结果上叠加“所选投影面的夹角 + 空间直角三角形
 // + 三视图中的直角三角形”。不修改首页及其冻结交互。
 const api = require('../../utils/api.js');
+const videoLink = require('../../utils/video-link.js');
 const projection = require('../index/projection.js');
 const drawHelpers = require('../index/draw-helpers.js');
 const renderScene = require('../index/render-scene.js');
@@ -14,6 +15,7 @@ const {
   computeLineMetrics,
   getProjectionTarget
 } = require('./triangle-metrics.js');
+const videoRefs = require('./triangle-method-video.js');
 
 const DEFAULT_LINE = {
   a: { x: 2, y: 2, z: 6 },
@@ -33,7 +35,8 @@ const pageDefinition = Object.assign({
     canvasDragging: false,
     selectedPlane: 'H',
     line: cloneLine(DEFAULT_LINE),
-    targetView: null
+    targetView: null,
+    videoRefs
   },
 
   onLoad() {
@@ -221,6 +224,13 @@ const pageDefinition = Object.assign({
       canvasDragging: false,
       selectedPlane: 'H'
     }, () => this.updateMetrics('H', true));
+  },
+
+  handleVideoTap(event) {
+    const videoKey = event.currentTarget.dataset.videoKey;
+    const video = this.data.videoRefs && this.data.videoRefs[videoKey];
+    if (!video) return;
+    if (videoLink.openVideoChannel(this, video)) this.recordInteraction();
   },
 
   // 三视图拖动完全调用首页 touch.js；包装层只负责在移动期间刷新派生角度，

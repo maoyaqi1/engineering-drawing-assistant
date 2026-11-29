@@ -4,12 +4,12 @@
 module.exports = Object.freeze({
   lineThroughPoint: Object.freeze({
     title: '过平面外一点作一直线平行于给定平面',
-    finderUserName: '',
-    feedId: ''
+    finderUserName: 'sph0p1STvoCwS9h',
+    feedId: 'export/UzFfBgAAxMWpBDd6SifkkszT4DCal1y2SiLrFVpnohW_ATx31Q'
   }),
   planeThroughPoint: Object.freeze({
     title: '过平面外一点作一平面平行于给定平面',
-    finderUserName: '',
-    feedId: ''
+    finderUserName: 'sph0p1STvoCwS9h',
+    feedId: 'export/UzFfBgAAxMipOFU5NRPskszT4DCaqWkfYz9EXUOJWTuR7SOSGA'
   })
 });

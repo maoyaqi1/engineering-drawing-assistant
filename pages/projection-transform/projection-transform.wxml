@@ -1,0 +1,177 @@
+<view class="lesson-shell">
+  <scroll-view class="lesson-scroll" scroll-y>
+    <view class="transform-tabs" role="tablist" aria-label="选择投影变换次数">
+      <button
+        class="transform-tab {{transformMode === 'single' ? 'active' : ''}}"
+        data-mode="single"
+        bindtap="selectTransformMode"
+        aria-selected="{{transformMode === 'single'}}"
+      >
+        <text class="tab-number">1</text>
+        <text>一次变换</text>
+      </button>
+      <button
+        class="transform-tab {{transformMode === 'double' ? 'active' : ''}}"
+        data-mode="double"
+        bindtap="selectTransformMode"
+        aria-selected="{{transformMode === 'double'}}"
+      >
+        <text class="tab-number">2</text>
+        <text>两次变换</text>
+      </button>
+    </view>
+
+    <view
+      class="transform-stage-tabs"
+      wx:if="{{transformMode === 'double'}}"
+      role="tablist"
+      aria-label="选择当前换面步骤"
+    >
+      <button
+        class="transform-stage-tab {{transformStage === 'first' ? 'active' : ''}}"
+        data-stage="first"
+        bindtap="selectTransformStage"
+        aria-selected="{{transformStage === 'first'}}"
+      >一次变换</button>
+      <button
+        class="transform-stage-tab {{transformStage === 'second' ? 'active' : ''}}"
+        data-stage="second"
+        bindtap="selectTransformStage"
+        aria-selected="{{transformStage === 'second'}}"
+      >二次变换</button>
+    </view>
+
+    <view class="unfold-panel">
+      <view class="unfold-row">
+        <button
+          class="unfold-button"
+          bindtap="handleUnfoldToggle"
+        >{{unfoldAngle >= 45 ? '投影折叠' : '投影展开'}}</button>
+        <text class="unfold-angle-name">角度</text>
+        <slider
+          class="unfold-slider"
+          min="0"
+          max="90"
+          step="1"
+          value="{{unfoldAngle}}"
+          bindchanging="handleProgressChanging"
+          bindchange="handleProgressChange"
+          activeColor="#1684ff"
+          block-size="16"
+          aria-label="拖动控制投影面展开角度"
+        />
+        <text class="unfold-value">{{unfoldAngle}}°</text>
+      </view>
+      <text class="phase-text">{{phaseText}}</text>
+    </view>
+
+    <view class="canvas-card">
+      <view class="card-heading">
+        <view>
+          <text class="card-title">点的投影变换</text>
+          <text class="card-caption">H₂ 高于 A 点；一次变换时随 V₁ 同步旋转，二次变换时单独旋转</text>
+        </view>
+      </view>
+      <canvas
+        id="transformCanvas"
+        type="2d"
+        class="transform-canvas"
+        disable-scroll="true"
+        aria-label="空间投影面展开与二维投影图同步互动图"
+      ></canvas>
+      <view class="legend-row">
+        <view class="legend-item"><text class="legend-dot dot-space"></text>A</view>
+        <view class="legend-item"><text class="legend-dot dot-first"></text>V₁ / a₁′</view>
+        <view class="legend-item" wx:if="{{transformMode === 'double'}}">
+          <text class="legend-dot dot-second"></text>H₂ / a₂
+        </view>
+        <view class="legend-item"><text class="legend-dot dot-equal-first"></text>第一次等高 z₁</view>
+        <view class="legend-item" wx:if="{{transformMode === 'double'}}">
+          <text class="legend-dot dot-equal-second"></text>第二次等高 z₂（H / H₂）
+        </view>
+        <view class="legend-item"><text class="legend-line"></text>投影轴与连线</view>
+      </view>
+    </view>
+
+    <view class="rule-card">
+      <view class="rule-heading">
+        <text class="rule-kicker">点的投影变换规律</text>
+        <text class="rule-count">{{transformMode === 'single' ? '一次换面' : '连续两次换面'}}</text>
+      </view>
+      <view class="rule-row">
+        <text class="rule-index">1</text>
+        <text class="rule-text">点的新投影和保留投影的连线，必垂直于新投影轴。</text>
+      </view>
+      <view class="rule-row">
+        <text class="rule-index">2</text>
+        <text class="rule-text">点的新投影到新投影轴的距离，等于被换掉的旧投影到旧投影轴的距离。</text>
+      </view>
+    </view>
+
+    <view class="lesson-card">
+      <text class="lesson-title">{{transformMode === 'single' ? 'V 面换成 V₁' : 'V → V₁，H → H₂'}}</text>
+      <text class="lesson-text" wx:if="{{transformMode === 'single'}}">空间点 A 不动。拖动角度滑杆或点击“投影展开”，观察 V₁ 绕 X₁ 向右翻开；同色粗线表示原 a′ 到 X 的距离与 a₁′ 到 X₁ 的距离相等。</text>
+      <text class="lesson-text" wx:else>四个投影面按参考图固定定位，H₂ 抬高至 A 点 Z 坐标之上。一次变换时 H₂ 保持垂直于 V₁，并与 V₁ 一起向右旋转 90°；二次变换直接沿用该状态，V₁ 保持展开位置，H₂ 反向旋转 90° 至与 V₁ 共面，使 a₂ 落在 X₂ 的另一侧。X₂ 是 V₁ 内的水平交线，H₂ 初始满足 H₂ ⟂ V₁、H₂ ∥ H。蓝色粗线表示 V、V₁ 等距，加长后的橙色粗线同时在空间图和展开图标出 H、H₂ 上的两组等距；暗色曲线仅在旋转过程中显示。两次变换共用同一展开图画布，第二次投影位于第一次投影下方，并直接复用已有的 a₁′，不重复绘制投影点。</text>
+    </view>
+
+    <view class="video-card" wx:if="{{transformMode === 'single'}}">
+      <text class="video-heading">一次变换 · 作图讲解</text>
+      <view
+        class="video-button"
+        data-video-key="singleLineToParallelPlane"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        role="button"
+        aria-label="播放视频号：将一般位置直线转换为投影面平行线"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">{{videoRefs.singleLineToParallelPlane.title}}</text>
+        </view>
+      </view>
+      <view
+        class="video-button"
+        data-video-key="singlePlaneToPerpendicularPlane"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        role="button"
+        aria-label="播放视频号：将一般位置平面转换为投影面垂直面"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">{{videoRefs.singlePlaneToPerpendicularPlane.title}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="video-card" wx:else>
+      <text class="video-heading">二次变换 · 作图讲解</text>
+      <view
+        class="video-button"
+        data-video-key="doubleLineToPerpendicularPlane"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        role="button"
+        aria-label="播放视频号：将一般位置直线转换为投影面垂直线"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">{{videoRefs.doubleLineToPerpendicularPlane.title}}</text>
+        </view>
+      </view>
+      <view
+        class="video-button"
+        data-video-key="doublePlaneToParallelPlane"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        role="button"
+        aria-label="播放视频号：将一般位置平面转换为投影面平行面"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">{{videoRefs.doublePlaneToParallelPlane.title}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

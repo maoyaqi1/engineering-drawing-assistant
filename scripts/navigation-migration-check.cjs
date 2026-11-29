@@ -119,6 +119,18 @@ suite.section('3. 独立知识点页');
     markers: ['data-relation="{{item.key}}"', 'bindtap="selectRelation"', 'bindtap="handleReplay"', 'id="relationCanvas"']
   },
   {
+    path: 'pages/projection-transform/projection-transform.wxml',
+    label: '投影变换',
+    expectHome: false,
+    markers: [
+      'data-mode="single"',
+      'data-mode="double"',
+      'bindtap="handleUnfoldToggle"',
+      'bindchanging="handleProgressChanging"',
+      'id="transformCanvas"'
+    ]
+  },
+  {
     path: 'pages/two-line-position/two-line-position.wxml',
     label: '两直线位置关系',
     expectHome: false,
@@ -257,6 +269,7 @@ suite.section('4. Canvas 与触摸区域');
   'pages/index/index.wxml',
   'pages/projection/projection.wxml',
   'pages/two-line-position/two-line-position.wxml',
+  'pages/projection-transform/projection-transform.wxml',
   'pages/plane-representation/plane-representation.wxml',
   'pages/triangle-method/triangle-method.wxml',
   'pages/right-angle-projection/right-angle-projection.wxml',
@@ -276,6 +289,7 @@ suite.section('4. Canvas 与触摸区域');
   if (relativePath.indexOf('line-plane-relation') >= 0
     || relativePath.indexOf('two-line-position') >= 0
     || relativePath.indexOf('plane-representation') >= 0
+    || relativePath.indexOf('projection-transform') >= 0
     || relativePath.indexOf('parallel-relations') >= 0
     || relativePath.indexOf('perpendicular-relations') >= 0
     || relativePath.indexOf('plane-plane-relation') >= 0
@@ -303,6 +317,7 @@ suite.section('5. 无新增全局导航');
   'pages/projection/projection.wxml',
   'pages/orthographic-projection/orthographic-projection.wxml',
   'pages/two-line-position/two-line-position.wxml',
+  'pages/projection-transform/projection-transform.wxml',
   'pages/plane-representation/plane-representation.wxml',
   'pages/triangle-method/triangle-method.wxml',
   'pages/right-angle-projection/right-angle-projection.wxml',
@@ -330,16 +345,16 @@ suite.section('6. 冻结边界');
 
 suite.section('7. 冻结哈希记录');
 const frozenHashes = {
-  'app.json': '01A8E65AC93125D2648D1D10644556FCCDF06CFBBF7C289A47873C00C9B87816',
+  'app.json': 'F0DA03115CBF38CA0FEB540B37DA867AD0EFAF026F0840BEC07E4C07C26C8425',
   'pages/index/index.js': 'BB9C4079D382BD829EBA3702A6BAE74CEA3F51F340190E5EEA7B4ADB2E42F8BF',
   'pages/index/index.wxml': 'B06DCC68A8E8676424E2A92E3C520E9681F5C14B413E122E36B6C6E2BC4284D5',
   'pages/index/index.wxss': 'B5BDC92A474315A35C7E3EDF6D1C2952B3603446EB9FC32FEB7C16D1B537015B',
   'pages/projection/projection.wxml': 'BCF0147B705B971A9B21448C912EC9CFDC5A47F85CD6CCBE50F7090496267499',
   'pages/projection/projection.wxss': 'EAEFF5D7D696F0C0BC80E347256F54A1CE04EBAED6FFF838D3525B3F6AF99214',
-  'pages/triangle-method/triangle-method.wxml': '6746A4285EECDFFD2CE1C6D35F392B14E8858167168F9182E9959425B64C3B4B',
-  'pages/triangle-method/triangle-method.wxss': '5CD4F958E54CFE9229EAEE0ACEB3622D576D18CCFFB11A9CB211588673FD71B5',
-  'pages/right-angle-projection/right-angle-projection.wxml': '7111B55C1108956861E334B80269D9C5E2F2B21555AC3BA6951BA67E2FD1419C',
-  'pages/right-angle-projection/right-angle-projection.wxss': 'E1258428B2CA89C8054A7DDB1487197903BA1FF8E97C1FBE286B93BD887D52E3'
+  'pages/triangle-method/triangle-method.wxml': '1771B3688A338CDCD54F7EA08441328DC4BD3F5A6A12CC8FC6E16E7FDBA75AE1',
+  'pages/triangle-method/triangle-method.wxss': '2F68563FD6553BFA2039906B552B00C5FB82693869041F616F65A21DF7C19AA5',
+  'pages/right-angle-projection/right-angle-projection.wxml': '42B05EDD3446A59FF7FD48C043A2D2DBC2C8292F08B57D0912180D0078773A5E',
+  'pages/right-angle-projection/right-angle-projection.wxss': 'D199812BBEC647229215CA2A4D8FA47668E642D7A8594D12BA2982B400B2D5D4'
 };
 Object.keys(frozenHashes).forEach((relativePath) => {
   const digest = crypto.createHash('sha256')

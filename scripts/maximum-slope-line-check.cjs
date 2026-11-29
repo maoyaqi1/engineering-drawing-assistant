@@ -5,6 +5,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const model = require('../pages/maximum-slope-line/maximum-slope-model.js');
+const videoRefs = require(
+  '../pages/maximum-slope-line/maximum-slope-line-video.js'
+);
 
 const ROOT = path.resolve(__dirname, '..');
 let checks = 0;
@@ -348,6 +351,26 @@ function main() {
     && wxml.includes('{{planeAngleText}}')
     && wxml.includes('{{lineAngleText}}'),
   '页面包含平面夹角、当前直线夹角和最大值状态数据栏');
+  check((wxml.match(/data-video-key=/g) || []).length === 2
+    && wxml.includes('作属于平面的投影面平行线')
+    && wxml.includes('作平面的最大斜度线')
+    && (wxml.match(/bindtap="handleVideoTap"/g) || []).length === 2
+    && (wxml.match(/class="video-title"/g) || []).length === 2,
+  '页面提供两个单行标题的视频入口');
+  check(wxss.includes('padding: 9px 0 10px;')
+    && wxss.includes('min-width: 100%;')
+    && wxss.includes('max-width: 100%;')
+    && wxss.includes('border-left: 0;')
+    && wxss.includes('border-right: 0;')
+    && wxss.includes('white-space: nowrap;'),
+  '视频入口铺满卡片宽度且标题保持单行');
+  check(videoRefs.projectionParallelLine.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.projectionParallelLine.feedId
+      === 'export/UzFfBgAAxNqpLHZNAB7skszT4DCaO3Dya0u9aFIEKKb4n8SNXQ'
+    && videoRefs.maximumSlopeLine.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.maximumSlopeLine.feedId
+      === 'export/UzFfBgAAxM-pYDs6GxnskszT4DCaXcW-_dq55dPoH_Be-cNwuQ',
+  '两个最大斜度线视频入口使用各自正确的视频号内容 ID');
   check(!wxml.includes('/pages/home/home')
     && !wxml.includes('返回课程首页')
     && wxss.includes('white-space: nowrap;')
@@ -402,6 +425,43 @@ function main() {
   });
 
   const page = makePageInstance(pageDefinition);
+  const toastCalls = [];
+  const channelCalls = [];
+  const previousWx = global.wx;
+  global.wx = {
+    showToast(options) {
+      toastCalls.push(options.title);
+    },
+    openChannelsActivity(options) {
+      channelCalls.push(options);
+    }
+  };
+  try {
+    page.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'projectionParallelLine' } }
+    });
+    page.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'projectionParallelLine' } }
+    });
+    check(channelCalls.length === 1,
+      '连续点击同一条最大斜度线视频不会重复打开');
+    page._videoOpenLockedUntil = 0;
+    page.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'maximumSlopeLine' } }
+    });
+    check(toastCalls.length === 0
+      && channelCalls.length === 2
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxNqpLHZNAB7skszT4DCaO3Dya0u9aFIEKKb4n8SNXQ'
+      && channelCalls[1].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[1].feedId
+        === 'export/UzFfBgAAxM-pYDs6GxnskszT4DCaXcW-_dq55dPoH_Be-cNwuQ',
+    '两个视频入口分别通过 wx.openChannelsActivity 打开指定内容');
+  } finally {
+    if (previousWx === undefined) delete global.wx;
+    else global.wx = previousWx;
+  }
   ['H', 'V', 'W'].forEach((projectionPlane) => {
     checkPageBounds(page, 375, 460, projectionPlane);
     checkPageBounds(page, 900, 420, projectionPlane);

@@ -47,18 +47,6 @@ Page({
     )
   },
 
-  handleBack() {
-    const pageStack = getCurrentPages();
-    if (pageStack && pageStack.length > 1) {
-      wx.navigateBack({
-        delta: 1,
-        fail: () => wx.reLaunch({ url: '/pages/home/home' })
-      });
-      return;
-    }
-    wx.reLaunch({ url: '/pages/home/home' });
-  },
-
   handleContactTap(event) {
     const contactKey = event && event.currentTarget
       && event.currentTarget.dataset

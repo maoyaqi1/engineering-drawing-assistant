@@ -17,6 +17,7 @@
     "pages/two-line-position/two-line-position",
     "pages/plane-representation/plane-representation",
     "pages/projection/projection",
+    "pages/projection-transform/projection-transform",
     "pages/survey/survey",
     "pages/ai/ai",
     "pages/terms/terms",

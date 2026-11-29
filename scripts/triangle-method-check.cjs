@@ -10,6 +10,7 @@ const {
   projectionReflectsTrueLength,
   nearlyEqual
 } = require('../pages/triangle-method/triangle-metrics.js');
+const videoRefs = require('../pages/triangle-method/triangle-method-video.js');
 
 const ROOT = path.resolve(__dirname, '..');
 let checks = 0;
@@ -232,6 +233,22 @@ function main() {
   check(renderSource.includes("label: 'Z', dx: 10, dy: 10"),
     'Z 轴标签位于轴线右侧');
   check(wxml.includes('直角三角形四要素'), '页面包含直角三角形四要素说明');
+  check(wxml.includes('data-video-key="trueLengthGeneralLine"')
+    && wxml.includes('直角三角形法求一般位置直线实长')
+    && wxml.includes('class="video-title"')
+    && wxml.includes('bindtap="handleVideoTap"'),
+  '页面提供直角三角形法求一般位置直线实长视频入口');
+  check(videoRefs.trueLengthGeneralLine.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.trueLengthGeneralLine.feedId
+      === 'export/UzFfBgAAxM6pMCdoChLskszT4DCauF4e-jPFhiNOKaS-lj-v3w',
+  '实长视频入口使用正确的视频号内容 ID');
+  check(wxss.includes('padding: 9px 0 10px;')
+    && wxss.includes('min-width: 100%;')
+    && wxss.includes('max-width: 100%;')
+    && wxss.includes('border-left: 0;')
+    && wxss.includes('border-right: 0;')
+    && wxss.includes('white-space: nowrap;'),
+  '实长视频入口铺满卡片宽度且标题保持单行');
   check(!wxml.includes('knowledge-slots'), '页面已移除底部两栏知识点占位卡');
   check(wxml.includes('bindtouchstart="handleTouchStart"'), '三视图保留触摸拖动入口');
   check(wxml.includes('bindtouchmove="handleTouchMove"'), '三视图拖动时实时更新');
@@ -262,6 +279,35 @@ function main() {
   check(typeof pageDefinition.initializeCanvas === 'function', '复用现有 Canvas 初始化');
   check(typeof pageDefinition.scheduleCanvasDraw === 'function', '复用现有重绘调度');
   check(typeof pageDefinition.drawIsometricPanel === 'function', '新页面提供绕 OZ 旋转的三维面板');
+  const toastCalls = [];
+  const channelCalls = [];
+  const previousWx = global.wx;
+  global.wx = {
+    showToast(options) {
+      toastCalls.push(options.title);
+    },
+    openChannelsActivity(options) {
+      channelCalls.push(options);
+    }
+  };
+  try {
+    const videoPage = makePageInstance(pageDefinition, metrics);
+    videoPage.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'trueLengthGeneralLine' } }
+    });
+    videoPage.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'trueLengthGeneralLine' } }
+    });
+    check(toastCalls.length === 0
+      && channelCalls.length === 1
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxM6pMCdoChLskszT4DCauF4e-jPFhiNOKaS-lj-v3w',
+    '实长视频只打开一次并在冷却期内忽略重复点击');
+  } finally {
+    if (previousWx === undefined) delete global.wx;
+    else global.wx = previousWx;
+  }
   const pageForAxes = makePageInstance(pageDefinition, metrics);
   checkCompactLayout(pageForAxes, 375, 460);
   checkCompactLayout(pageForAxes, 900, 420);

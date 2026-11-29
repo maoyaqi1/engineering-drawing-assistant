@@ -215,8 +215,8 @@ node scripts/run-all.js
 | --- | --- |
 | `pages/index/index.wxml` | `51673D4AE9E5DC38696FE1C842F1A7C888C433AD976951A3AAA534803DBAEA35` |
 | `pages/index/index.wxss` | `DA0C719E55EED4B0F0A437946B844D625448DFF29E21EFB14BC62EACA23E0F42` |
-| `pages/triangle-method/triangle-method.wxml` | `6746A4285EECDFFD2CE1C6D35F392B14E8858167168F9182E9959425B64C3B4B` |
-| `pages/triangle-method/triangle-method.wxss` | `5CD4F958E54CFE9229EAEE0ACEB3622D576D18CCFFB11A9CB211588673FD71B5` |
+| `pages/triangle-method/triangle-method.wxml` | `1771B3688A338CDCD54F7EA08441328DC4BD3F5A6A12CC8FC6E16E7FDBA75AE1` |
+| `pages/triangle-method/triangle-method.wxss` | `2F68563FD6553BFA2039906B552B00C5FB82693869041F616F65A21DF7C19AA5` |
 | `pages/right-angle-projection/right-angle-projection.wxml` | `7111B55C1108956861E334B80269D9C5E2F2B21555AC3BA6951BA67E2FD1419C` |
 | `pages/right-angle-projection/right-angle-projection.wxss` | `E1258428B2CA89C8054A7DDB1487197903BA1FF8E97C1FBE286B93BD887D52E3` |
 
@@ -277,3 +277,21 @@ node scripts/run-all.js
 知识点、搜索及原个人信息入口保持不变。更新后的 `app.json` SHA-256：
 
 `01A8E65AC93125D2648D1D10644556FCCDF06CFBBF7C289A47873C00C9B87816`
+
+### 2026-11-23 点的投影变换页接入
+
+新增并注册 `pages/projection-transform/projection-transform`，只扩展课程首页
+第一章入口和独立知识点页，不修改首页紧凑画布、点/线/面拖动、投影体系页
+或其他冻结交互。更新后的 `app.json` SHA-256：
+
+`F0DA03115CBF38CA0FEB540B37DA867AD0EFAF026F0840BEC07E4C07C26C8425`
+
+### 2026-11-29 直角投影定理视频入口
+
+用户明确要求在直角投影定理页面增加“直角投影定理”视频号入口。入口采用
+全宽单行布局，左右无留白；几何、Canvas、拖动、重置和会话逻辑不变。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `pages/right-angle-projection/right-angle-projection.wxml` | `42B05EDD3446A59FF7FD48C043A2D2DBC2C8292F08B57D0912180D0078773A5E` |
+| `pages/right-angle-projection/right-angle-projection.wxss` | `D199812BBEC647229215CA2A4D8FA47668E642D7A8594D12BA2982B400B2D5D4` |

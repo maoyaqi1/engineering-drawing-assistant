@@ -2,6 +2,7 @@
 //
 // 页面只负责两张教学参考图和视频号入口。
 const api = require('../../utils/api.js');
+const videoLink = require('../../utils/video-link.js');
 const videoRefs = require('./perpendicular-relations-video.js');
 
 Page({
@@ -44,22 +45,7 @@ Page({
     const videoKey = event.currentTarget.dataset.videoKey;
     const video = this.data.videoRefs && this.data.videoRefs[videoKey];
     if (!video) return;
-    this.recordInteraction();
-    if (!video.finderUserName || !video.feedId) {
-      wx.showToast({ title: '视频号内容待配置', icon: 'none' });
-      return;
-    }
-    if (typeof wx.openChannelsActivity !== 'function') {
-      wx.showToast({ title: '当前微信版本不支持视频号', icon: 'none' });
-      return;
-    }
-    wx.openChannelsActivity({
-      finderUserName: video.finderUserName,
-      feedId: video.feedId,
-      fail: () => {
-        wx.showToast({ title: '视频打开失败，请稍后重试', icon: 'none' });
-      }
-    });
+    if (videoLink.openVideoChannel(this, video)) this.recordInteraction();
   },
 
   recordInteraction() {

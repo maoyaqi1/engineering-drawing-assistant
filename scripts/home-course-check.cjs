@@ -95,6 +95,7 @@ const requiredAvailable = [
   '正投影',
   '三面投影体系',
   '点的投影',
+  '投影变换',
   '直线的投影规律',
   '直角三角形法求实长',
   '两直线位置关系',
@@ -124,7 +125,6 @@ suite.equal(
 );
 
 const requiredPlanned = [
-  '投影变换',
   '直线与立体相交',
   '相贯线',
   '两立体相交'
@@ -151,8 +151,16 @@ catalog.chapters.forEach((chapter) => {
 suite.check(search.supportsRoute(indexLegacyPoint, supportedKinds),
   '旧版默认点模式继续可用');
 const linePoint = catalog.chapters[1].points.find((point) => point.id === 'line-projection');
+const projectionTransformPoint = catalog.chapters[0].points.find(
+  (point) => point.id === 'projection-transform'
+);
 suite.check(search.supportsRoute(linePoint, supportedKinds),
   '五模式深链完成后直线知识点可打开');
+suite.check(projectionTransformPoint
+  && projectionTransformPoint.route
+  && projectionTransformPoint.route.path
+    === '/pages/projection-transform/projection-transform',
+'投影变换已映射到独立互动页面');
 suite.equal(search.getRouteUrl(indexLegacyPoint), '/pages/index/index',
   '点模式使用已兼容的旧路由');
 suite.equal(search.getRouteUrl(linePoint), '/pages/index/index?mode=line',
@@ -164,6 +172,15 @@ suite.check(triangleResults.some((item) => item.id === 'triangle-method' && item
   '“直线的实长”可命中并打开直角三角形法');
 suite.check(triangleResults.some((item) => item.chapterNumber === '第二章'),
   '搜索结果包含所属章节');
+const projectionTransformResults = search.searchKnowledgePoints(
+  catalog,
+  '换面法',
+  supportedKinds
+);
+suite.check(projectionTransformResults[0]
+  && projectionTransformResults[0].id === 'projection-transform'
+  && projectionTransformResults[0].isOpen,
+'“换面法”可搜索并打开投影变换页');
 const orthographicResults = search.searchKnowledgePoints(catalog, '相似性', supportedKinds);
 suite.check(orthographicResults[0]
   && orthographicResults[0].id === 'orthographic-projection'
@@ -433,6 +450,11 @@ if (pageDefinition) {
   suite.equal(page.data.searchResults[0].id, 'triangle-method', '页面搜索复用纯函数结果');
   page.openKnowledgePoint({ currentTarget: { dataset: { id: 'triangle-method' } } });
   suite.equal(navigation[0], '/pages/triangle-method/triangle-method', '已开放知识点跳转真实路由');
+  navigation.length = 0;
+  page.openKnowledgePoint({ currentTarget: { dataset: { id: 'projection-transform' } } });
+  suite.equal(navigation[0],
+    '/pages/projection-transform/projection-transform',
+    '投影变换知识点跳转独立页面');
   navigation.length = 0;
   page.openKnowledgePoint({ currentTarget: { dataset: { id: 'line-projection' } } });
   suite.equal(navigation[0], '/pages/index/index?mode=line', '五模式知识点跳转正确深链');

@@ -32,7 +32,14 @@
 
 ---
 
-## 现状核对（核对日期 2026-11-23，当前工作区冻结版本 `v1.9.0`）
+## 现状核对（核对日期 2026-11-29，当前工作区发布版本 `v2.0.0`）
+
+> **2026-11-29 产品版本决策**：用户确定新版本号为 `v2.0.0`，并将其定位为正式发布版本。
+> 本版本以课程结构为产品界面主线，整体收口七章课程导航、知识点搜索、独立互动页、
+> 移动端版式与返回路径；新增投影变换页和 13 个知识点视频号入口，统一视频打开与
+> 防重复打开体验，并精简“关于”页和三项育人能力页。当前 Git HEAD 与上游仍为
+> `v1.9.0 = 4ccfc33`，因此“正式发布版本”表示产品与代码基线决定，不表示已完成
+> Git 提交/tag、云函数部署、微信上传审核或线上发布。
 
 > **2026-11-23 v1.9.0 工作区冻结**：新增产品介绍页和三项育人能力页；加入教师
 > 共创 QQ 群、团队邮箱和微信公众号；统一“空间思维”及铅笔、尺规学习约定；
@@ -40,6 +47,33 @@
 > 版本记录见 `docs/freeze-v1.9.0-2026-11-23.md`，产品行为与哈希见
 > `docs/freeze-student-product-2026-11-23.md` 和同名 `.sha256`。本次冻结随
 > `v1.9.0` 提交与 annotated tag 固化，不包含云函数部署或线上发布。
+
+> **2026-11-29 v2.0.0 工作区整理**：新增独立
+> `pages/projection-transform/` 与专项检查，课程首页第一章“投影变换”由待开放
+> 改为可进入。首版只覆盖点的一次换面和两次换面，支持空间投影面绕 X₁/X₂
+> 连续展开、二维投影图同步显示及手动展开按钮/角度滑杆；一次变换的 V₁
+> 向屏幕右侧展开，旧 a′—X 和新 a₁′—X₁ 以蓝色粗线等高显示；两次变换的
+> X₂ 为 V₁ 内的初始水平交线，H₂ 初始垂直于 V₁ 且平行于 H；四个投影面按
+> 参考图固定定位，H₂ 高于 A 点，两次变换模式保留一次变换、二次变换按钮；
+> 一次变换时 H₂ 随 V₁ 一起旋转，二次变换时从该状态反向旋转 H₂，
+> 使 a₂ 位于 X₂ 另一侧；H、V 固定不动。旋转轨迹只在拖动中出现；
+> V、V₁ 等距用蓝色粗线，H、H₂ 等距用带衬边橙色粗线并标注 `z₂(H)`、
+> `z₂(H₂)`；空间图和二维图都绘制两条橙色等距线，旋转结束后隐藏轨迹；
+> 二维展开图使用固定不变的同一画布坐标，二次投影复用 a₁′ 并在下方叠加 X₂/a₂；
+> 一次、二次变换各有两个全宽左对齐的单行视频入口，视频身份与 feedId 集中配置；
+> 所有投影轴无端点箭头并标注 X(V/H)、X₁(V₁/H)、X₂(V₁/H₂)；
+> 空间与投影视图的竖向比例已压缩；不含旋转法、
+> 直线或平面综合题。当前 `v2.0.0` 工作区 `app.json` 注册 29 页，历史 `v1.9.0` 冻结包
+> 仍为 28 页。
+
+> **2026-11-26 投影变换功能冻结**：投影变换独立页面、纯几何模型、Canvas 渲染、
+> 一次/二次换面交互、固定四投影面布局、二维投影图、视频入口及专项检查冻结为
+> `projection-transform-2026-11-26`。完整行为与文件哈希见
+> `docs/freeze-projection-transform-2026-11-23.md` 和同名 `.sha256`。
+> 该功能冻结基于本地工作区，纳入后续 `v2.0.0` 产品发布基线；当前上游仍为
+> `v1.9.0 = 4ccfc33`，不是新 Git commit、
+> tag、云函数部署或线上发布。后续只有用户明确要求或可复现真实缺陷时允许修改；
+> 四个视频的 `feedId` 可在配置文件中补全，不视为功能变更。
 
 > **2026-11-22 v1.8.0 工作区冻结**：学生端新增线面/面面垂直页；第五章拆分
 > 为平面立体投影与曲面立体投影，AI 教师入口仅保留在平面立体投影页；第六章
@@ -73,7 +107,7 @@
 
 > **2026-11-08 两直线位置关系页（工作区，未提交）**：`pages/two-line-position/` 从首页第二章直接进入。页面第一排为“平行判断 / 相交判断”，第二排为“一般位置直线 / 特殊位置直线”，默认平行判断、一般位置直线；不提供端点拖动、旋转、重置、交叉选项或“为什么”。一般位置案例三面投影符合平行或相交规律；特殊位置平行反例使用两条方向不同的侧平线，正面、水平投影看似平行但侧面投影不平行；特殊位置相交反例使用水平线和正平线，正面、水平视交点不满足长对正，侧面视交点也不能对应同一空间点。底部按当前判断类型显示准则正文及一般/特殊位置高亮要点。专项检查更新后，`node scripts/run-all.js` 当前汇总 49 项。
 
-> **2026-11-19 线面、面面平行页（工作区，未提交）**：新增 `pages/parallel-relations/` 静态图文页，课程首页第四章“线面、面面平行”改为直接映射。页面用两幅静态 Canvas 表达线面、面面平行条件，提供两个 `wx.openChannelsActivity` 视频号入口；视频身份与 feedId 集中配置，未配置时不伪造播放。
+> **2026-11-19 线面、面面平行页（纳入 v2.0.0）**：新增 `pages/parallel-relations/` 静态图文页，课程首页第四章“线面、面面平行”改为直接映射。页面用两幅静态 Canvas 表达线面、面面平行条件，提供两个 `wx.openChannelsActivity` 视频号入口；视频身份与 feedId 集中配置，未配置时不伪造播放。`v2.0.0` 已为“过平面外一点作一直线平行于给定平面”和“过平面外一点作一平面平行于给定平面”配置同一视频号下的对应视频内容。
 
 > **2026-11-19 线面、面面相交概览页（工作区，未提交）**：新增 `pages/intersection-relations/`，课程首页第四相交知识点先进入概念概览页；“线面相交”进入既有求交点页，“面面相交”保留入口并提示互动页暂未开放。
 
@@ -127,7 +161,7 @@
 
 ### 1. 小程序页面清单
 
-`app.json` 的 `pages` 数组当前注册 28 个页面：`pages/login/login`、`pages/register/register`、`pages/home/home`、`pages/about/about`、`pages/thinking/thinking`、`pages/exploring/exploring`、`pages/tools/tools`、`pages/index/index`、`pages/plane-solid-projection/plane-solid-projection`、`pages/curved-solid-projection/curved-solid-projection`、`pages/plane-solid-intersection/plane-solid-intersection`、`pages/curved-solid-intersection/curved-solid-intersection`、`pages/projection-method/projection-method`、`pages/orthographic-projection/orthographic-projection`、`pages/two-line-position/two-line-position`、`pages/plane-representation/plane-representation`、`pages/projection/projection`、`pages/survey/survey`、`pages/ai/ai`、`pages/terms/terms`、`pages/triangle-method/triangle-method`、`pages/right-angle-projection/right-angle-projection`、`pages/maximum-slope-line/maximum-slope-line`、`pages/parallel-relations/parallel-relations`、`pages/perpendicular-relations/perpendicular-relations`、`pages/intersection-relations/intersection-relations`、`pages/plane-plane-relation/plane-plane-relation`、`pages/line-plane-relation/line-plane-relation`。`pages/about/` 集中展示产品定位、版本、团队和联系渠道；三个育人能力页复用统一模板；第五、第六章各有两个独立立体互动页，共享 `pages/index` 的相应几何与三视图模块；`pages/intersection-relations/` 先提供相交概念概览，再分别进入线面求交点页和面面求交线页。
+`app.json` 的 `pages` 数组在 `v2.0.0` 中注册 29 个页面：在 v1.9.0 的 28 页基础上新增 `pages/projection-transform/projection-transform`。该页提供点的一次/两次换面、投影面绕新轴展开动画与同步二维投影图；课程首页第一章“投影变换”已由待开放改为可进入。`pages/about/` 集中展示产品定位、版本和联系渠道；三个育人能力页复用统一模板；第五、第六章各有两个独立立体互动页，共享 `pages/index` 的相应几何与三视图模块；`pages/intersection-relations/` 先提供相交概念概览，再分别进入线面求交点页和面面求交线页。
 
 ### 2. 目录结构（顶层）
 
@@ -150,7 +184,7 @@
 
 ### 4. 自动化测试与 CI
 
-仓库已有可自动执行的本地只读检查、离线行为测试、故障注入和大规模记录检查，统一入口为 `node scripts/run-all.js`，当前汇总 58 项。仓库**没有 CI、没有测试框架托管执行**；真实云环境、浏览器和真机验收仍需单独完成。
+仓库已有可自动执行的本地只读检查、离线行为测试、故障注入和大规模记录检查，统一入口为 `node scripts/run-all.js`，`v2.0.0` 当前汇总 60 项。仓库**没有 CI、没有测试框架托管执行**；真实云环境、浏览器和真机验收仍需单独完成。
 
 ### 5. 云函数结构
 
@@ -182,7 +216,7 @@ git -C G:\HFJH diff --stat aaf75d0 HEAD -- pages/ cloudfunctions/ utils/ web/
 | L7 | §34、§36、§43 描述的状态机、动画系统、事件总线在当前 `pages/index/index.js` 未发现实现 | 关键词检索 2026-09-11 |
 | L8 | 已关闭：README、Skill、architecture 与 frozen-modules 已移除当前功能中的已删除页面和尺规模块表述 | `README.md`；项目 Skill |
 | L9 | 已关闭：`.agent/`、`docs/requirements/`、`docs/test/`、`docs/rules/` 已纳入版本控制；未跟踪资产只保留 C10 明确列出的用户文件 | `git ls-files` |
-| L10 | 各基线含义不同：冻结基线 `aaf75d0`、历史版本 `v1.5.1`/`v1.6.0`/`v1.7.0`、上一发布版本 `v1.8.0`、当前发布版本 `v1.9.0`（tag `v1.9.0`） | C7、C10、`docs/交接说明.md`、`docs/freeze-v1.6.0-2026-11-04.md`、`docs/freeze-v1.7.0-2026-11-20.md`、`docs/freeze-v1.8.0-2026-11-22.md`、`docs/freeze-v1.9.0-2026-11-23.md`、C1 |
+| L10 | 各基线含义不同：冻结基线 `aaf75d0`；最近已提交版本为 `v1.9.0`（tag `v1.9.0`）；当前正式发布目标为 `v2.0.0`，尚未形成对应 Git commit/tag | C7、C10、`docs/交接说明.md`、`docs/freeze-v1.9.0-2026-11-23.md`、`docs/freeze-v2.0.0-2026-11-29.md`、C1 |
 | L11 | C1 与 §2 的指令优先级次序冲突已关闭：2026-09-11 用户裁决采用 C1 的六级次序，§2 已按其重写；§2 原文（“用户 > 更深目录 AGENTS.md > 本文件 > README 与项目规格 > 注释”）仅存于快照第 294–307 行 | `AGENTS.md` C1/§2；`docs/rules/AGENTS-pre-layering.snapshot.md` |
 
 以上均为事实登记，**未对规则文字做任何修改**；是否修订由用户裁决。

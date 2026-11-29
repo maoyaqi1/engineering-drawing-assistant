@@ -3,6 +3,7 @@
 // 页面只负责状态与事件调度；空间点、空间方向、投影角度都来自
 // right-angle-model.js，Canvas 绘制集中在 right-angle-render.js。
 const api = require('../../utils/api.js');
+const videoLink = require('../../utils/video-link.js');
 const projection = require('../index/projection.js');
 const drawHelpers = require('../index/draw-helpers.js');
 const renderScene = require('../index/render-scene.js');
@@ -13,6 +14,7 @@ const {
   buildGeometryFromEndpoint
 } = require('./right-angle-model.js');
 const renderMethods = require('./right-angle-render.js');
+const videoRefs = require('./right-angle-projection-video.js');
 
 const MODEL_STEP = 0.1;
 const PROJECTION_TOUCH_MARGIN = 18;
@@ -42,7 +44,8 @@ const pageDefinition = Object.assign({
     intersectionText: '相交',
     conditionText: '水平线 l ∥ H 面',
     relationHint: '固定水平线 l；拖动 C 或 D 时，另一端保持不动。',
-    canvasDragging: false
+    canvasDragging: false,
+    videoRefs
   },
 
   onLoad() {
@@ -145,6 +148,13 @@ const pageDefinition = Object.assign({
     this._draggingEndpoint = null;
     this.setData({ canvasDragging: false });
     this.updateGeometry('horizontal', 3, 3, true);
+  },
+
+  handleVideoTap(event) {
+    const videoKey = event.currentTarget.dataset.videoKey;
+    const video = this.data.videoRefs && this.data.videoRefs[videoKey];
+    if (!video) return;
+    if (videoLink.openVideoChannel(this, video)) this.recordInteraction();
   },
 
   recordInteraction() {

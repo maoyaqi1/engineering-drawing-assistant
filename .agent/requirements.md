@@ -47,7 +47,7 @@
 阅读纪律：
 
 - 不得仅凭文件名、标题或旧文档推断模块行为；**以代码事实为准**。
-- 当前事实与历史滞后点见 `AGENTS.md` §C1；`app.json` 注册 7 个页面，已删除页面不得作为当前功能引用。
+- 当前事实与历史滞后点见 `AGENTS.md` §C1；`v2.0.0` 工作区 `app.json` 注册 29 个页面，已删除页面不得作为当前功能引用。
 - 需要时用 `git log --oneline`、`git diff --stat aaf75d0 HEAD -- pages/ cloudfunctions/ utils/ web/` 确认改动历史与冻结状态。
 
 ## 4. 职责（仅限以下八项）

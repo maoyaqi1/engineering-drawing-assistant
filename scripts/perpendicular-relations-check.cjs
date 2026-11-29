@@ -157,11 +157,14 @@ function main() {
   const videoRefs = require(
     '../pages/perpendicular-relations/perpendicular-relations-video.js'
   );
-  check(videoRefs.planeNormalThroughPoint.finderUserName === ''
-    && videoRefs.planeNormalThroughPoint.feedId === ''
-    && videoRefs.perpendicularPlaneThroughPoint.finderUserName === ''
-    && videoRefs.perpendicularPlaneThroughPoint.feedId === '',
-  '视频号身份与内容 ID 集中保留为空配置');
+  check(videoRefs.planeNormalThroughPoint.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.planeNormalThroughPoint.feedId
+      === 'export/UzFfBgAAxOmpDGkPdh7skszT4DCa8hao0aNzOrf48Qma9SbJ8A'
+    && videoRefs.perpendicularPlaneThroughPoint.finderUserName
+      === 'sph0p1STvoCwS9h'
+    && videoRefs.perpendicularPlaneThroughPoint.feedId
+      === 'export/UzFfBgAAxPKpFG5oVB7skszT4DCamjHRvZ6q_ELR9A3fArTp3g',
+  '线面垂直和面面垂直视频均已配置');
 
   const pageDefinition = loadPageDefinition();
   check(!!pageDefinition, '图文页通过 Page() 注册');
@@ -196,18 +199,28 @@ function main() {
     page.handleVideoTap({
       currentTarget: { dataset: { videoKey: 'planeNormalThroughPoint' } }
     });
-    check(toastCalls.includes('视频号内容待配置')
-      && channelCalls.length === 0,
-    '未配置视频号时只提示，不伪造播放');
-    page.data.videoRefs.planeNormalThroughPoint.finderUserName = 'test-finder';
-    page.data.videoRefs.planeNormalThroughPoint.feedId = 'test-feed';
+    check(toastCalls.length === 0
+      && channelCalls.length === 1
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxOmpDGkPdh7skszT4DCa8hao0aNzOrf48Qma9SbJ8A',
+    '线面垂直视频通过 wx.openChannelsActivity 打开指定视频');
     page.handleVideoTap({
       currentTarget: { dataset: { videoKey: 'planeNormalThroughPoint' } }
     });
-    check(channelCalls.length === 1
-      && channelCalls[0].finderUserName === 'test-finder'
-      && channelCalls[0].feedId === 'test-feed',
-    '配置后通过 wx.openChannelsActivity 打开视频号内容');
+    check(channelCalls.length === 1,
+      '连续点击线面垂直视频不会重复打开');
+    page._videoOpenLockedUntil = 0;
+    page.handleVideoTap({
+      currentTarget: {
+        dataset: { videoKey: 'perpendicularPlaneThroughPoint' }
+      }
+    });
+    check(channelCalls.length === 2
+      && channelCalls[1].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[1].feedId
+        === 'export/UzFfBgAAxPKpFG5oVB7skszT4DCamjHRvZ6q_ELR9A3fArTp3g',
+    '面面垂直视频通过 wx.openChannelsActivity 打开指定视频');
   } finally {
     if (previousWx === undefined) delete global.wx;
     else global.wx = previousWx;

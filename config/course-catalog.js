@@ -53,8 +53,15 @@ const chapters = [
       {
         id: 'projection-transform',
         title: '投影变换',
-        availability: 'planned',
-        keywords: ['换面法', '投影面变换', '旋转法']
+        availability: 'available',
+        route: {
+          path: '/pages/projection-transform/projection-transform',
+          kind: 'page'
+        },
+        keywords: [
+          '投影变换', '换面法', '新投影面', '新投影轴',
+          '一次变换', '两次变换', '点的投影变换'
+        ]
       }
     ]
   },

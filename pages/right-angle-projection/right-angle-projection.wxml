@@ -68,5 +68,25 @@
           相交或交叉两直线在同一投影面的投影成直角，且有一条直线平行于该投影面，则空间两直线的夹角必是直角。
       </text>
     </view>
+
+    <view class="video-card">
+      <view class="video-heading">
+        <text class="video-heading-title">视频讲解</text>
+        <text class="video-heading-note">视频号</text>
+      </view>
+      <button
+        class="video-button"
+        data-video-key="rightAngleTheorem"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        aria-label="播放视频号：直角投影定理"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">直角投影定理</text>
+        </view>
+        <text class="video-arrow">›</text>
+      </button>
+    </view>
   </scroll-view>
 </view>

@@ -1,14 +1,4 @@
 <view class="info-page ability-page {{themeClass}}">
-  <view class="page-topbar">
-    <button
-      class="back-button"
-      bindtap="handleBack"
-      aria-label="返回上一页"
-    >‹ 返回</button>
-    <text class="topbar-title">{{pageContent.navigationTitle}}</text>
-    <view class="topbar-spacer" aria-hidden="true"></view>
-  </view>
-
   <scroll-view class="info-scroll" scroll-y="{{true}}">
     <view class="info-content">
       <view class="ability-hero">
@@ -95,11 +85,6 @@
         <text class="connection-text">带着问题思考，用铅笔和尺规动手验证，再以规范工具表达结果，三项能力在同一个作图过程中彼此支撑。</text>
       </view>
 
-      <button
-        class="home-return-button"
-        bindtap="handleBack"
-        aria-label="返回课程首页"
-      >返回课程首页</button>
     </view>
   </scroll-view>
 </view>

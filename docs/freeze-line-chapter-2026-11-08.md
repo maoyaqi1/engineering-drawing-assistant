@@ -119,3 +119,35 @@
 - 不改变判断类型、位置类型、预设几何、Canvas 绘制、会话记录或底部判别准则。
 
 修改后专项检查更新为 `2132/2132` 通过，并纳入直线章节冻结哈希。
+
+## 8. 2026-11-29 直角投影定理视频入口扩展
+
+- 触发：用户明确要求增加“直角投影定理”视频号入口。
+- 配置：视频号 `sph0p1STvoCwS9h`，内容 ID
+  `export/UzFfBgAAxNupDFoGHjzskszT4DCaVEQljP5qESc_nGEyfrpakA`；
+  集中配置于 `pages/right-angle-projection/right-angle-projection-video.js`。
+- 交互：入口位于定理卡之后，采用全宽单行布局，左右无留白。
+- 边界：不修改 α/β/γ、空间几何、C/D 拖动、投影直角判定、Canvas、重置或会话逻辑。
+
+本次验证：直角投影定理专项检查 `749/749` 通过；未执行微信开发者工具和
+真机视频播放入口验收。
+
+## 9. 2026-11-29 视频号入口防重复打开
+
+- 触发：连续点击视频入口时，系统会排队多次打开并在返回后连续出现播放内容。
+- 实现：新增共用 `utils/video-link.js`，首次点击后锁定 `2000ms`；冷却期内忽略重复点击，打开失败时立即解锁。
+- 覆盖：直角三角形法、直角投影定理、线面/面面平行、线面/面面垂直、最大斜度线、相交概览和投影变换页。
+- 边界：视频 ID、视频入口布局、几何计算、Canvas、拖动、定理和会话逻辑均未改变。
+
+当前相关哈希：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `utils/video-link.js` | `90AB8075753D0780F7C72BD20A42249E50DAFAE9C371639239BEBD0340106216` |
+| `pages/triangle-method/triangle-method.js` | `426BA49CCE926E2A2CDEDD5E56840F78614AB0F2E131C8D5D30D45FFA4D61886` |
+| `pages/right-angle-projection/right-angle-projection.js` | `BCBC773C864F94A50C02FE46E251CB938B78711D168BB2FBF73437DE190297CB` |
+| `scripts/triangle-method-check.cjs` | `0C3BDB0E901BB594D008C0950C04F53887D1F4C3F180C5EC5794662352D8ED62` |
+| `scripts/right-angle-projection-check.cjs` | `B3318A4C36D268BDE3781D540576BEFAB420714B7D8D5D45F8273575F1A4FD2B` |
+| `scripts/video-link-check.cjs` | `AE0BAD58D704015C4FE204D60657A46A05B1DF3815681FFAFE79C955DCADC621` |
+
+专项验证：直角三角形法 `161/161`、直角投影定理 `749/749`、视频打开工具 `10/10` 通过。

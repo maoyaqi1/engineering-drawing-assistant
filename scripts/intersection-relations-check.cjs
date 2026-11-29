@@ -4,6 +4,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const videoRefs = require(
+  '../pages/intersection-relations/intersection-relations-video.js'
+);
 
 const ROOT = path.resolve(__dirname, '..');
 let checks = 0;
@@ -58,7 +61,7 @@ function main() {
     && wxss.includes('line-height: 1.55')
     && wxss.includes('padding: 4rpx 10rpx 10rpx'),
   '总述模块标题和正文使用加大字号');
-  check((wxml.match(/<button/g) || []).length === 2
+  check((wxml.match(/class="entry-button/g) || []).length === 2
     && wxml.includes('bindtap="openLinePlane"')
     && wxml.includes('bindtap="openPlanePlane"'),
   '页面提供线面相交、面面相交两个按钮');
@@ -88,6 +91,23 @@ function main() {
     && !wxss.includes('> view')
     && !wxss.includes('> text'),
   '概念页 WXSS 不包含不支持的属性或标签选择器');
+  check((wxml.match(/data-video-key=/g) || []).length === 1
+    && wxml.includes('一般位置直线与一般位置平面相交求交点')
+    && wxml.includes('class="video-title"')
+    && wxml.includes('bindtap="handleVideoTap"'),
+  '页面在直线与平面相交概念后提供一般位置线面求交视频入口');
+  check(videoRefs.generalLineGeneralPlaneIntersection.finderUserName
+    === 'sph0p1STvoCwS9h'
+    && videoRefs.generalLineGeneralPlaneIntersection.feedId
+      === 'export/UzFfBgAAxM6pTDg3UhnskszT4DCazGKpIjTWIiBZgGbL4pgWuw',
+  '线面求交视频入口使用正确的视频号内容 ID');
+  check(wxss.includes('padding: 12rpx 0 13rpx;')
+    && wxss.includes('min-width: 100%;')
+    && wxss.includes('max-width: 100%;')
+    && wxss.includes('border-left: 0;')
+    && wxss.includes('border-right: 0;')
+    && wxss.includes('white-space: nowrap;'),
+  '线面求交视频入口铺满卡片宽度且标题保持单行');
 
   let pageDefinition = null;
   const previousPage = global.Page;
@@ -112,6 +132,7 @@ function main() {
 
   const navigation = [];
   const toasts = [];
+  const channelCalls = [];
   const previousWx = global.wx;
   global.wx = {
     navigateTo(options) {
@@ -119,6 +140,9 @@ function main() {
     },
     showToast(options) {
       toasts.push(options.title);
+    },
+    openChannelsActivity(options) {
+      channelCalls.push(options);
     }
   };
   try {
@@ -131,8 +155,24 @@ function main() {
     page.openPlanePlane();
     check(navigation[1] === '/pages/plane-plane-relation/plane-plane-relation',
       '面面相交按钮进入面面求交线页');
-    check(page._interactionCount === 2,
-      '两个入口点击均计入学习交互');
+    page.handleVideoTap({
+      currentTarget: {
+        dataset: { videoKey: 'generalLineGeneralPlaneIntersection' }
+      }
+    });
+    page.handleVideoTap({
+      currentTarget: {
+        dataset: { videoKey: 'generalLineGeneralPlaneIntersection' }
+      }
+    });
+    check(toasts.length === 0
+      && channelCalls.length === 1
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxM6pTDg3UhnskszT4DCazGKpIjTWIiBZgGbL4pgWuw',
+    '线面求交视频只打开一次并在冷却期内忽略重复点击');
+    check(page._interactionCount === 3,
+      '两个入口和首次视频点击计入学习交互');
   } finally {
     if (previousWx === undefined) delete global.wx;
     else global.wx = previousWx;

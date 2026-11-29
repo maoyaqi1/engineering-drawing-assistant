@@ -142,11 +142,13 @@ function main() {
     && !wxss.includes('> text'),
   '静态页 WXSS 不含不支持的属性或标签选择器');
 
-  check(videoRefs.lineThroughPoint.finderUserName === ''
-    && videoRefs.lineThroughPoint.feedId === ''
-    && videoRefs.planeThroughPoint.finderUserName === ''
-    && videoRefs.planeThroughPoint.feedId === '',
-  '视频号身份与内容 ID 集中保留为空配置');
+  check(videoRefs.lineThroughPoint.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.lineThroughPoint.feedId
+      === 'export/UzFfBgAAxMWpBDd6SifkkszT4DCal1y2SiLrFVpnohW_ATx31Q'
+    && videoRefs.planeThroughPoint.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.planeThroughPoint.feedId
+      === 'export/UzFfBgAAxMipOFU5NRPskszT4DCaqWkfYz9EXUOJWTuR7SOSGA',
+  '线面平行和面面平行视频均已配置');
 
   const lineText = [];
   const planeText = [];
@@ -209,20 +211,28 @@ function main() {
       _interactionCount: 0
     });
     page.handleVideoTap({
-      currentTarget: { dataset: { videoKey: 'lineThroughPoint' } }
+      currentTarget: { dataset: { videoKey: 'planeThroughPoint' } }
     });
-    check(toastCalls.includes('视频号内容待配置')
-      && channelCalls.length === 0,
-    '未配置视频号时只提示，不伪造播放');
-    page.data.videoRefs.lineThroughPoint.finderUserName = 'test-finder';
-    page.data.videoRefs.lineThroughPoint.feedId = 'test-feed';
+    check(toastCalls.length === 0
+      && channelCalls.length === 1
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxMipOFU5NRPskszT4DCaqWkfYz9EXUOJWTuR7SOSGA',
+    '面面平行视频通过 wx.openChannelsActivity 打开指定视频');
+    page.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'planeThroughPoint' } }
+    });
+    check(channelCalls.length === 1,
+      '连续点击面面平行视频不会重复打开');
+    page._videoOpenLockedUntil = 0;
     page.handleVideoTap({
       currentTarget: { dataset: { videoKey: 'lineThroughPoint' } }
     });
-    check(channelCalls.length === 1
-      && channelCalls[0].finderUserName === 'test-finder'
-      && channelCalls[0].feedId === 'test-feed',
-    '配置后通过 wx.openChannelsActivity 打开视频号内容');
+    check(channelCalls.length === 2
+      && channelCalls[1].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[1].feedId
+        === 'export/UzFfBgAAxMWpBDd6SifkkszT4DCal1y2SiLrFVpnohW_ATx31Q',
+    '线面平行视频通过 wx.openChannelsActivity 打开指定视频');
   } finally {
     if (previousWx === undefined) delete global.wx;
     else global.wx = previousWx;

@@ -139,3 +139,28 @@ Get-FileHash pages/right-angle-projection/right-angle-render.js -Algorithm SHA25
 - 触发：用户明确要求删除首页入口、缩小重置按钮并靠右、标题单行显示，以节约高度。
 - 范围：只修改卡片标题操作区和对应样式；不修改 α/β/γ、C/D 拖动、空间与投影直角、灰显/高亮、Canvas 或会话逻辑。
 - 更新后哈希：`right-angle-projection.wxml = 7111B55C1108956861E334B80269D9C5E2F2B21555AC3BA6951BA67E2FD1419C`；`right-angle-projection.wxss = E1258428B2CA89C8054A7DDB1487197903BA1FF8E97C1FBE286B93BD887D52E3`。
+
+## 10. 2026-11-29 直角投影定理视频入口扩展
+
+- 触发：用户明确要求增加“直角投影定理”视频号讲解入口。
+- 范围：新增集中视频配置、页面点击处理、WXML 全宽单行入口和对应样式。
+- 不变项：空间点、投影公式、C/D 拖动、直角判定、灰显/高亮、定理 I/II 文案、Canvas 和会话逻辑。
+- 验证：`right-angle-projection-check` `749/749` 通过。
+
+当前相关文件哈希：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `pages/right-angle-projection/right-angle-projection.js` | `BCBC773C864F94A50C02FE46E251CB938B78711D168BB2FBF73437DE190297CB` |
+| `pages/right-angle-projection/right-angle-projection.wxml` | `42B05EDD3446A59FF7FD48C043A2D2DBC2C8292F08B57D0912180D0078773A5E` |
+| `pages/right-angle-projection/right-angle-projection.wxss` | `D199812BBEC647229215CA2A4D8FA47668E642D7A8594D12BA2982B400B2D5D4` |
+| `pages/right-angle-projection/right-angle-projection-video.js` | `ECD685F874A61310700966A24450BBAA77866CC26FBF83650DCC9AF3568D1994` |
+| `scripts/right-angle-projection-check.cjs` | `B3318A4C36D268BDE3781D540576BEFAB420714B7D8D5D45F8273575F1A4FD2B` |
+
+## 11. 2026-11-29 视频号入口防重复打开
+
+直角投影定理视频入口改用共用 `utils/video-link.js`。首次点击后锁定 `2000ms`，
+冷却期内重复点击不再调用 `wx.openChannelsActivity`；打开失败时立即解锁。
+本次只调整打开调度，不改变视频 ID、定理内容、几何、拖动、Canvas 或会话逻辑。
+
+验证：`right-angle-projection-check` `749/749`、`video-link-check` `10/10` 通过。

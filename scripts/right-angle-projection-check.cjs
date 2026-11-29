@@ -16,6 +16,9 @@ const {
   dot,
   normalize
 } = require('../pages/right-angle-projection/right-angle-model.js');
+const videoRefs = require(
+  '../pages/right-angle-projection/right-angle-projection-video.js'
+);
 
 const ROOT = path.resolve(__dirname, '..');
 let checks = 0;
@@ -305,6 +308,23 @@ function main() {
   '直角投影页已使用压缩后的手机和宽屏画布高度');
   check(renderSource.includes("label: 'Z', dx: 10, dy: 10"),
     '直角投影页 Z 轴标签位于轴线右侧');
+  check(wxml.includes('data-video-key="rightAngleTheorem"')
+    && wxml.includes('>直角投影定理</text>')
+    && wxml.includes('class="video-title"')
+    && wxml.includes('bindtap="handleVideoTap"'),
+  '页面提供直角投影定理视频讲解入口');
+  check(videoRefs.rightAngleTheorem.finderUserName === 'sph0p1STvoCwS9h'
+    && videoRefs.rightAngleTheorem.feedId
+      === 'export/UzFfBgAAxNupDFoGHjzskszT4DCaVEQljP5qESc_nGEyfrpakA',
+  '直角投影定理视频使用正确的视频号内容 ID');
+  check(pageWxss.includes('.video-card')
+    && pageWxss.includes('padding: 9px 0 10px;')
+    && pageWxss.includes('min-width: 100%;')
+    && pageWxss.includes('max-width: 100%;')
+    && pageWxss.includes('border-left: 0;')
+    && pageWxss.includes('border-right: 0;')
+    && pageWxss.includes('white-space: nowrap;'),
+  '直角投影定理视频入口铺满卡片宽度且标题保持单行');
   const handlers = Array.from(wxml.matchAll(/bind[a-z]+="([A-Za-z0-9_]+)"/g),
     (match) => match[1]);
   let pageDefinition = null;
@@ -319,6 +339,36 @@ function main() {
   handlers.forEach((handler) => {
     check(typeof pageDefinition[handler] === 'function', `WXML 事件 ${handler} 有实现`);
   });
+
+  const toastCalls = [];
+  const channelCalls = [];
+  const previousWx = global.wx;
+  global.wx = {
+    showToast(options) {
+      toastCalls.push(options.title);
+    },
+    openChannelsActivity(options) {
+      channelCalls.push(options);
+    }
+  };
+  try {
+    const videoPage = makePageInstance(pageDefinition);
+    videoPage.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'rightAngleTheorem' } }
+    });
+    videoPage.handleVideoTap({
+      currentTarget: { dataset: { videoKey: 'rightAngleTheorem' } }
+    });
+    check(toastCalls.length === 0
+      && channelCalls.length === 1
+      && channelCalls[0].finderUserName === 'sph0p1STvoCwS9h'
+      && channelCalls[0].feedId
+        === 'export/UzFfBgAAxNupDFoGHjzskszT4DCaVEQljP5qESc_nGEyfrpakA',
+    '直角投影定理视频只打开一次并在冷却期内忽略重复点击');
+  } finally {
+    if (previousWx === undefined) delete global.wx;
+    else global.wx = previousWx;
+  }
 
   const page = makePageInstance(pageDefinition);
   check(!Object.prototype.hasOwnProperty.call(page.data, 'showLabels')

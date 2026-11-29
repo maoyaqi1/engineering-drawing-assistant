@@ -73,6 +73,41 @@
       </view>
     </view>
 
+    <view class="video-card">
+      <view class="video-heading">
+        <text class="video-heading-title">作图讲解</text>
+        <text class="video-heading-note">视频号</text>
+      </view>
+      <view class="video-list">
+        <button
+          class="video-button"
+          data-video-key="projectionParallelLine"
+          bindtap="handleVideoTap"
+          hover-class="video-button-hover"
+          aria-label="播放视频号：作属于平面的投影面平行线"
+        >
+          <text class="video-play">▶</text>
+          <view class="video-copy">
+            <text class="video-title">作属于平面的投影面平行线</text>
+          </view>
+          <text class="video-arrow">›</text>
+        </button>
+        <button
+          class="video-button maximum-video"
+          data-video-key="maximumSlopeLine"
+          bindtap="handleVideoTap"
+          hover-class="video-button-hover"
+          aria-label="播放视频号：作平面的最大斜度线"
+        >
+          <text class="video-play">▶</text>
+          <view class="video-copy">
+            <text class="video-title">作平面的最大斜度线</text>
+          </view>
+          <text class="video-arrow">›</text>
+        </button>
+      </view>
+    </view>
+
     <view class="lesson-card">
       <text class="lesson-title">最大斜度线</text>
       <text class="lesson-text">定义：平面上对投影面倾角最大的直线称为该平面的最大斜度线；最大斜度线垂直于属于平面的投影面平行线，并属于该平面。最大斜度线对投影面的夹角最大且反映该平面对投影面的倾角。</text>

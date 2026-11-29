@@ -255,6 +255,13 @@ async function main() {
       chapterId: 'orthographic-projection'
     },
     {
+      path: 'pages/projection-transform/projection-transform.js',
+      route: 'pages/projection-transform/projection-transform',
+      moduleName: 'projection-transform',
+      chapterId: 'projection-transform',
+      chapterName: '投影变换'
+    },
+    {
       path: 'pages/two-line-position/two-line-position.js',
       route: 'pages/two-line-position/two-line-position',
       moduleName: 'two-line-position',

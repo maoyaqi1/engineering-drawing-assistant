@@ -3,8 +3,8 @@
 > 适用范围：本文件所在目录及其全部子目录。
 > 文件结构：**第一部分「多 Agent 协作章程」（C1–C12）** 是所有 Agent 的最高级协作规则；**第二部分「开发章程」（§1–§64）** 是技术实现规则。执行优先级与冲突处理见 §C1。
 > 文档状态：第二部分写于源码落盘之前，尚未随实现同步更新；凡与现有代码或 `README.md` 冲突之处，以现有实现为准，并按 §C1 / §2 先报告冲突、再动手。
-> 目标版本：当前源码基线 `v1.9.0`（本冻结提交，Git tag `v1.9.0`）。
-> 事实核对日期：2026-11-23。
+> 目标版本：`v2.0.0` 正式发布版本（当前 Git 上游仍为 `v1.9.0`，提交与 tag 以用户确认后的版本冻结操作为准）。
+> 事实核对日期：2026-11-29。
 
 
 ---
@@ -43,8 +43,8 @@
 
 当前事实（2026-11-03 更新）：
 
-1. `app.json` 注册 **28 个页面**，包含登录注册、课程首页、产品理念页、点/线/面主画布、各知识点互动页、立体投影与相交页、AI 教师、问卷和协议页；完整权威列表以 `app.json` 为准。`pages/teacher/`、`pages/roster/`、`pages/ruler/`、`web/ruler.html` 均已删除；`pages/video/` 源码保留但未注册、不进入小程序包，也不得提供播放入口。
-2. `utils/` 当前只有 `api.js`；`utils/geo.js` 已随尺规作图模块移除，不存在 `teacher-api.js`。
+1. `v2.0.0` 工作区 `app.json` 注册 **29 个页面**（`v1.9.0` 冻结包为 28 页），包含登录注册、课程首页、产品理念页、点/线/面主画布、各知识点互动页、投影变换页、立体投影与相交页、AI 教师、问卷和协议页；完整权威列表以 `app.json` 为准。`pages/teacher/`、`pages/roster/`、`pages/ruler/`、`web/ruler.html` 均已删除；`pages/video/` 源码保留但未注册、不进入小程序包，也不得提供播放入口。
+2. `utils/` 当前包含 `api.js`、`app-update.js`、`session-end-tracker.js`、`survey-invite.js` 与 `video-link.js`；`utils/geo.js` 已随尺规作图模块移除，不存在 `teacher-api.js`。
 3. 当前实现为 Canvas 2D；专题规则中保留的 Three.js/WebGL 条目是历史或前瞻规则，不得据此引入依赖。
 4. `pages/index/index.js` 已拆分为页面 data/生命周期装配，当前约 104 行；几何、交互、绘制与截交实现位于 `pages/index/` 的其他模块。代码仍通过 Page `this` 组合，属于待优化依赖问题，而不是单文件行数问题。
 5. 仓库已有可自动执行的本地检查和离线行为测试（入口 `node scripts/run-all.js`），但**没有 CI**；真实云环境、浏览器和真机验收必须单独完成。
@@ -197,7 +197,7 @@
 | --- | --- | --- |
 | **A 可直接修改** | `teacher-web/`、`cloudfunctions/teacher/`、`docs/`、`images/`、`scripts/`、新增文件与新增目录 | 说明范围后可改；改完必须自测 |
 | **B 需先说明** | `pages/ai/`、`pages/survey/`、`pages/terms/`、`utils/api.js`、`app.js` / `app.json` / `app.wxss`、`web/`、`README.md`、Skill 文档 | 改前说明原因、影响面与回归方式 |
-| **C 冻结：需用户明确授权** | `pages/index/index.js`、`index.wxml`、`index.wxss`、`pages/index/section-geometry.js`、`pages/index/basic-solid.js`、`pages/login/`、`pages/register/`、`cloudfunctions/api/` 全部（含 `ai/`、`knowledge/`、`prompts/`）、已通过真机验证的核心交互 | 只有两种情形可改，见下方 |
+| **C 冻结：需用户明确授权** | `pages/index/index.js`、`index.wxml`、`index.wxss`、`pages/index/section-geometry.js`、`pages/index/basic-solid.js`、`pages/projection-transform/`（`projection-transform-2026-11-26`）、`pages/login/`、`pages/register/`、`cloudfunctions/api/` 全部（含 `ai/`、`knowledge/`、`prompts/`）、已通过真机验证的核心交互 | 只有两种情形可改，见下方 |
 | **D 禁止改动 / 禁止提交** | `screen/`、`node_modules/`、`.env` / `.env.*`、`project.private.config.json`、`web-release/`、任何真实密钥值 | 不得修改、不得提交；确需变动先问用户 |
 
 > 版本冻结注记（2026-09-14）：`teacher-web/` 自 **`teacher-web-v1.0.0` 起冻结**——虽仍列在 A 级，实际改动需"用户明确要求 + 可复现的真实缺陷"，并重新发布预览仓、更新 `?v=` 版本号。冻结基线、哈希、权限语义与回滚方式见 `docs/freeze-teacher-web-2026-09-14.md`。其余 A 级范围（`cloudfunctions/teacher/`、`docs/` 等）不受此注记影响。

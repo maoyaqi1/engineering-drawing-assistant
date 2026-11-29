@@ -3,9 +3,13 @@
 // 页面负责概念导览和入口跳转；具体线面求交作图继续复用
 // pages/line-plane-relation/line-plane-relation。
 const api = require('../../utils/api.js');
+const videoLink = require('../../utils/video-link.js');
+const videoRefs = require('./intersection-relations-video.js');
 
 Page({
-  data: {},
+  data: {
+    videoRefs
+  },
 
   onLoad() {
     const app = getApp();
@@ -56,6 +60,13 @@ Page({
         wx.showToast({ title: '页面打开失败，请重试', icon: 'none' });
       }
     });
+  },
+
+  handleVideoTap(event) {
+    const videoKey = event.currentTarget.dataset.videoKey;
+    const video = this.data.videoRefs && this.data.videoRefs[videoKey];
+    if (!video) return;
+    if (videoLink.openVideoChannel(this, video)) this.recordInteraction();
   },
 
   recordInteraction() {

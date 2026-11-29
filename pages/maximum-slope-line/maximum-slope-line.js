@@ -3,11 +3,13 @@
 // 页面只维护所选投影面和当前候选方向；几何真值来自
 // maximum-slope-model.js，Canvas 绘制集中在 maximum-slope-render.js。
 const api = require('../../utils/api.js');
+const videoLink = require('../../utils/video-link.js');
 const projection = require('../index/projection.js');
 const drawHelpers = require('../index/draw-helpers.js');
 const renderScene = require('../index/render-scene.js');
 const model = require('./maximum-slope-model.js');
 const renderMethods = require('./maximum-slope-render.js');
+const videoRefs = require('./maximum-slope-line-video.js');
 
 const COMPACT_SPATIAL_HEIGHT_RATIO = 0.4;
 const TOUCH_RADIUS = 30;
@@ -20,7 +22,8 @@ const pageDefinition = Object.assign({
     lineAngleText: '0.0°',
     isMaximum: true,
     plane: model.clonePlane(),
-    canvasDragging: false
+    canvasDragging: false,
+    videoRefs
   },
 
   onLoad() {
@@ -110,6 +113,13 @@ const pageDefinition = Object.assign({
     this.clearDragState();
     this.setData({ canvasDragging: false });
     this.updateGeometry('H', null, true);
+  },
+
+  handleVideoTap(event) {
+    const videoKey = event.currentTarget.dataset.videoKey;
+    const video = this.data.videoRefs && this.data.videoRefs[videoKey];
+    if (!video) return;
+    if (videoLink.openVideoChannel(this, video)) this.recordInteraction();
   },
 
   clearDragState() {

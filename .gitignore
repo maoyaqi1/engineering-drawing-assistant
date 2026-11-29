@@ -16,6 +16,12 @@ node_modules/
 # 本地截图反馈目录（非小程序资源）
 screen/
 
+# 网页版发布快照（只读，不纳入主仓库）
+/web-release/
+
+# 教师个人教学感悟（用户本地资产，不纳入 Git）
+/docs/ai_teacher_reflections.txt
+
 # 本地 GeoGebra 离线部署（非小程序资源）
 geogebra-offline/
 

@@ -76,5 +76,25 @@
       </view>
       <text class="formula-note">直角三角形的四要素：投影长、坐标差、空间实长、投影面倾角。</text>
     </view>
+
+    <view class="video-card">
+      <view class="video-heading">
+        <text class="video-heading-title">作图讲解</text>
+        <text class="video-heading-note">视频号</text>
+      </view>
+      <button
+        class="video-button"
+        data-video-key="trueLengthGeneralLine"
+        bindtap="handleVideoTap"
+        hover-class="video-button-hover"
+        aria-label="播放视频号：直角三角形法求一般位置直线实长"
+      >
+        <text class="video-play">▶</text>
+        <view class="video-copy">
+          <text class="video-title">直角三角形法求一般位置直线实长</text>
+        </view>
+        <text class="video-arrow">›</text>
+      </button>
+    </view>
   </scroll-view>
 </view>

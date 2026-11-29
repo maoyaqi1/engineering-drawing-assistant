@@ -40,7 +40,7 @@ const INFO_PAGES = [
 ];
 
 suite.section('1. 页面注册与首页入口');
-suite.equal(appJson.pages.length, 28, '页面注册总数由 24 增至 28');
+suite.equal(appJson.pages.length, 29, '页面注册总数在 v1.9.0 基础上增至 29');
 INFO_PAGES.forEach((page) => {
   suite.check(appJson.pages.includes(page.route), `已注册：${page.route}`);
   ['js', 'json', 'wxml', 'wxss'].forEach((extension) => {
@@ -59,18 +59,40 @@ const profileMarkup = (homeWxml.match(/<navigator\s+class="profile-entry"[\s\S]*
 suite.check(profileMarkup.includes('url="/pages/register/register"')
   && !profileMarkup.includes('/pages/about/about'),
 '个人信息按钮保持原有资料页链接');
-
 suite.section('2. 产品介绍内容与版本配置');
 const aboutWxml = read('pages/about/about.wxml');
+suite.check(!aboutWxml.includes('class="page-topbar"')
+  && !aboutWxml.includes('class="back-button"')
+  && !aboutWxml.includes('>‹ 返回</button>')
+  && !aboutWxml.includes('home-return-button')
+  && !aboutWxml.includes('返回课程首页'),
+'关于页删除与微信原生导航重复的自定义返回入口');
 [
   '关于工程制图学习助手',
   '这是一款什么样的产品？',
   '产品希望解决的问题',
   '版本与功能',
-  '关于开发团队',
   '联系我们'
 ].forEach((text) => suite.check(aboutWxml.includes(text), `关于页包含：${text}`));
+suite.check(!aboutWxml.includes('关于开发团队')
+  && !aboutWxml.includes('product.teamIntroduction')
+  && !Object.prototype.hasOwnProperty.call(productInfo, 'teamIntroduction'),
+'关于页已删除“关于开发团队”区块及无用配置');
+suite.check(/<text class="about-index">04<\/text>[\s\S]*?联系我们/.test(aboutWxml),
+  '删除团队区块后联系我们保持连续编号 04');
+suite.check(/class="section-title-row version-title-row"[\s\S]*?版本与功能[\s\S]*?version-badge[\s\S]*?displayVersion/.test(aboutWxml)
+  && !aboutWxml.includes('version-head')
+  && !aboutWxml.includes('version-name')
+  && !aboutWxml.includes('version-positioning')
+  && !aboutWxml.includes('product.name')
+  && !aboutWxml.includes('product.positioning'),
+'版本号与“版本与功能”同排显示，独立产品名称和定位说明行已删除');
 suite.equal(productInfo.subtitle, '让空间可观察、可操作、可验证。', '关于页副标题使用确认文案');
+suite.check(typeof productInfo.introduction === 'string'
+  && productInfo.introduction.includes('工程制图学习助手是一款')
+  && productInfo.introduction.includes('帮助学生理解投影原理')
+  && !aboutWxml.includes('wx:for="{{product.introduction}}"'),
+'关于页产品介绍合并为单一完整段落');
 suite.equal(
   productInfo.problems.map((item) => item.title).join(','),
   '空间思维不直观,知识理解不深入,学习过程缺少验证',
@@ -81,12 +103,15 @@ const readme = read('README.md');
 const readmeVersion = (readme.match(/当前版本：\*\*(v\d+\.\d+\.\d+)\*\*/) || [])[1];
 suite.equal(productInfo.version, readmeVersion, '页面版本与 README 当前版本一致');
 suite.equal(productInfo.positioning, '交互式工程制图学习工具', '版本定位使用确认文案');
-suite.check(productInfo.features.length >= 5, '主要功能按当前真实能力归纳');
+suite.check(productInfo.features.length === 5, '主要功能收敛为五类能力总结');
 suite.check(productInfo.features.every((item) => typeof item === 'string' && item.length > 0),
   '主要功能没有空项');
-suite.check(productInfo.versionHighlights.some((item) => item.includes('拆分平面立体与曲面立体'))
-  && productInfo.versionHighlights.some((item) => item.includes('3～8 棱')),
-'当前版本更新摘要与 v1.8.0 记录一致');
+suite.check(productInfo.features.map((item) => item.split('：')[0]).join('|')
+  === '课程化学习导航|空间与投影基础|位置关系与作图方法|立体投影与截交|学习与教学管理',
+'主要功能分类完整且顺序固定');
+suite.check(productInfo.versionHighlights.some((item) => item.includes('七章课程结构'))
+  && productInfo.versionHighlights.some((item) => item.includes('视频号讲解')),
+'当前版本更新摘要与 v2.0.0 发布重点一致');
 
 suite.section('3. 联系渠道不虚构');
 suite.equal(productInfo.contactChannels.length, 3, '保留三个真实联系渠道');
@@ -152,8 +177,7 @@ expectedAbilityKeys.forEach((key) => {
   '{{pageContent.subtitle}}',
   '能力培养',
   '{{pageContent.prompt.title}}',
-  '带着问题思考，用铅笔和尺规动手验证，再以规范工具表达结果，三项能力在同一个作图过程中彼此支撑。',
-  '返回课程首页'
+  '带着问题思考，用铅笔和尺规动手验证，再以规范工具表达结果，三项能力在同一个作图过程中彼此支撑。'
 ].forEach((text) => suite.check(abilityTemplate.includes(text), `能力页模板包含：${text}`));
 [
   '{{pageContent.practice.label}}',
@@ -162,6 +186,12 @@ expectedAbilityKeys.forEach((key) => {
   '{{pageContent.practice.items}}'
 ].forEach((text) => suite.check(abilityTemplate.includes(text), `课堂学习约定包含：${text}`));
 suite.check(!abilityTemplate.includes('<canvas'), '能力介绍页不使用 Canvas');
+suite.check(!abilityTemplate.includes('class="page-topbar"')
+  && !abilityTemplate.includes('class="back-button"')
+  && !abilityTemplate.includes('>‹ 返回</button>')
+  && !abilityTemplate.includes('home-return-button')
+  && !abilityTemplate.includes('返回课程首页'),
+'三个能力页的自定义返回栏与返回课程首页按钮已删除');
 suite.equal(
   abilityPages.thinking.abilities.map((ability) => ability.title).join(','),
   '空间思维能力,几何分析能力,逻辑推理能力',
@@ -169,6 +199,13 @@ suite.equal(
 );
 
 suite.section('5. 返回与学习统计边界');
+const infoPageWxss = read('styles/info-page.wxss');
+suite.check(!infoPageWxss.includes('.page-topbar')
+  && !infoPageWxss.includes('.back-button')
+  && !infoPageWxss.includes('.topbar-title')
+  && !infoPageWxss.includes('.home-return-button')
+  && infoPageWxss.includes('height: 100vh;'),
+'信息页滚动区使用整屏高度且不保留自定义返回样式');
 [
   'pages/about/about.js',
   'pages/thinking/thinking.js',
@@ -176,9 +213,10 @@ suite.section('5. 返回与学习统计边界');
   'pages/tools/tools.js'
 ].forEach((relativePath) => {
   const source = read(relativePath);
-  suite.check(source.includes('handleBack()'), `${relativePath} 提供返回处理`);
-  suite.check(source.includes("wx.reLaunch({ url: '/pages/home/home' })"),
-    `${relativePath} 无上一页时可返回课程首页`);
+  suite.check(!source.includes('handleBack')
+    && !source.includes('getCurrentPages')
+    && !source.includes("wx.reLaunch({ url: '/pages/home/home' })"),
+  `${relativePath} 不保留自定义返回处理`);
   suite.check(!/startSession|endSession|recordEvent|statistics/.test(source),
     `${relativePath} 不接入学习会话、事件或问卷统计`);
   suite.check(!/utils\/api/.test(source), `${relativePath} 不依赖学生端云接口`);
@@ -191,7 +229,6 @@ suite.section('6. 联系渠道点击行为');
   const openedAccounts = [];
   const toasts = [];
   global.Page = (definition) => { aboutPageDefinition = definition; };
-  global.getCurrentPages = () => [{ route: 'pages/home/home' }];
   global.wx = {
     navigateBack() {},
     reLaunch() {},

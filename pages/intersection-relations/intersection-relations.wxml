@@ -66,6 +66,26 @@
         </text>
       </view>
 
+      <view class="video-card">
+        <view class="video-heading">
+          <text class="video-heading-title">作图讲解</text>
+          <text class="video-heading-note">视频号</text>
+        </view>
+        <button
+          class="video-button"
+          data-video-key="generalLineGeneralPlaneIntersection"
+          bindtap="handleVideoTap"
+          hover-class="video-button-hover"
+          aria-label="播放视频号：一般位置直线与一般位置平面相交求交点"
+        >
+          <text class="video-play">▶</text>
+          <view class="video-copy">
+            <text class="video-title">一般位置直线与一般位置平面相交求交点</text>
+          </view>
+          <text class="video-arrow">›</text>
+        </button>
+      </view>
+
       <view class="concept-card plane-concept">
         <view class="concept-heading">
           <text class="concept-index second-index">2</text>

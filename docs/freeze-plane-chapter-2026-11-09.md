@@ -46,6 +46,7 @@
 - 页面不显示首页入口；标题“平面最大斜度线”保持单行，重置按钮保持 `48×26px` 并靠右。
 - 空间图和三视图中的投影面平行线、候选线和迹线保持当前细实线宽度；不得恢复加粗衬底。
 - H/V/W 标位、直角方框、最大斜度线定义卡和重置行为保持不变。
+- 2026-11-29 按用户要求新增“作属于平面的投影面平行线”和“作平面的最大斜度线”两个视频号入口；两个入口只扩展讲解路径，不改变画布几何、拖动和重置行为。
 
 ## 3. 冻结文件
 
@@ -59,14 +60,15 @@
 | `pages/plane-representation/plane-representation.wxss` | 272 | `D3C76A8D6A3B782277CB64FC239C9C11FEBA12C0B16B8ADAF700F08A3648208D` |
 | `pages/plane-representation/plane-representation-model.js` | 367 | `ED393C055786ECD5BB4EF2646227AEF454B14C178EEB0DE9F658F27271D99379` |
 | `pages/plane-representation/plane-representation-render.js` | 888 | `FB355F4B605BF5E2CA34D60AEF4B8E309C4E5AC3BA7831A7DC9FB4515F8611FA` |
-| `pages/maximum-slope-line/maximum-slope-line.js` | 289 | `17A90616FA999010086F1E04B5CFB53332C7F097ADE3D47F4F0B3B025957B7BE` |
+| `pages/maximum-slope-line/maximum-slope-line.js` | 299 | `B8F90966FB28B9809E218994E2C7B0EC0908CEE56DA5EF0CF1C2E8ADA5F2D052` |
 | `pages/maximum-slope-line/maximum-slope-line.json` | 6 | `4D798ADCD9BE54DB3DA1618A65DCF6850FEA9EF2A255DBBF1A3916A9F2E1DF80` |
-| `pages/maximum-slope-line/maximum-slope-line.wxml` | 81 | `C7BA645717DEFB6DC980EFEB0F388CA06880A6D1C746718BB09DC32D626D60F3` |
-| `pages/maximum-slope-line/maximum-slope-line.wxss` | 235 | `6A1672EC7FAC4A2FD49100DB08A890775739290D6F3A2B886A647BD7DB708DD7` |
+| `pages/maximum-slope-line/maximum-slope-line.wxml` | 116 | `3E6CADB6CEC82EF276D57C9280D1E012D57BD314ED7A78268C164B54A8A295F2` |
+| `pages/maximum-slope-line/maximum-slope-line.wxss` | 355 | `DD7A4DE37E10A1C0D49FE32DBB4E34C89454180BF8CDCAA3C2B84A5C34A91207` |
+| `pages/maximum-slope-line/maximum-slope-line-video.js` | 15 | `7B78740845B95860010927E43B739BE125E29BF828697042D1589BD4C537126E` |
 | `pages/maximum-slope-line/maximum-slope-model.js` | 592 | `6FCE9ED326C9A90C233D97A9360FA2D39B0CFBF5B0CAD4D764DA087C74B1EB50` |
 | `pages/maximum-slope-line/maximum-slope-render.js` | 619 | `31E5A90B20E5B0AA5487D0867762EFC888C818DF2CC040820048D429795CB885` |
 | `scripts/plane-representation-check.cjs` | 383 | `A6F5C33B8B4BB78F64EB7248A5F7BF95B5465B856776340C0050D1A6A9638B97` |
-| `scripts/maximum-slope-line-check.cjs` | 527 | `780ADF1D0B542C8FE656335E5AB2CE629CE0F53AEA4003A74CEF5FDE480FCFC4` |
+| `scripts/maximum-slope-line-check.cjs` | 587 | `E52021881CE334DC8AFFD6E9D0B738C09E7385B6A88156A08DC676ADF4F67248` |
 
 `pages/index/`、`config/course-catalog.js`、`app.json` 同时服务其他章节，因此不按整文件锁定。后续修改共享文件时必须保持：
 
@@ -119,3 +121,21 @@ git diff --check
 - 哈希可用于判断文件是否被改动，但不能单独恢复文件内容。
 - 共享页面为其他章节保留实现空间；保护范围是平面章节行为与回归结果，不是共享文件整文件零改动。
 - 后续若修改共享课程目录，必须重新核对第三章三项顺序与路由。
+
+## 7. 2026-11-29 获授权视频入口扩展
+
+用户明确要求为最大斜度线页面增加两个视频号入口：
+
+- “作属于平面的投影面平行线”：`export/UzFfBgAAxNqpLHZNAB7skszT4DCaO3Dya0u9aFIEKKb4n8SNXQ`
+- “作平面的最大斜度线”：`export/UzFfBgAAxM-pYDs6GxnskszT4DCaXcW-_dq55dPoH_Be-cNwuQ`
+
+两个入口使用视频号 `sph0p1STvoCwS9h`，配置集中在
+`pages/maximum-slope-line/maximum-slope-line-video.js`。入口采用全宽单行按钮，
+取消左右留白，并保留最大斜度线页原有画布、拖动、角度计算和重置行为。
+本次实际验证：
+
+- 最大斜度线专项检查 `741/741` 通过，并覆盖视频入口重复点击只打开一次；
+- 平面的表示方法 `121/121`、课程首页 `196/196`、index 深链 `65/65`、
+  导航迁移 `201/201`、会话生命周期 `281/281` 通过；
+- `projection-transform-2026-11-26` 冻结哈希全部保持一致；
+- 未在微信开发者工具或真机实际打开两条视频，真实视频号打开仍需编译后人工验收。

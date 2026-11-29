@@ -26,6 +26,8 @@ const STEPS = [
   { name: '最大斜度线检查', script: 'scripts/maximum-slope-line-check.cjs' },
   { name: '投影法基础检查', script: 'scripts/projection-method-check.cjs' },
   { name: '正投影检查', script: 'scripts/orthographic-projection-check.cjs' },
+  { name: '点的投影变换检查', script: 'scripts/projection-transform-check.cjs' },
+  { name: '视频号防重复打开检查', script: 'scripts/video-link-check.cjs' },
   { name: '两直线位置关系检查', script: 'scripts/two-line-position-check.cjs' },
   { name: '基本立体拆分检查', script: 'scripts/solid-projection-split-check.cjs' },
   { name: '平面与立体相交拆分检查', script: 'scripts/section-solid-split-check.cjs' },

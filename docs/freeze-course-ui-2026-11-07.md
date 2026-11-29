@@ -273,3 +273,32 @@ git diff --check
 | 文件 | SHA-256 |
 | --- | --- |
 | `app.json` | `01A8E65AC93125D2648D1D10644556FCCDF06CFBBF7C289A47873C00C9B87816` |
+
+## 20. 2026-11-23 点的投影变换页接入
+
+按用户提供的两张参考图新增 `pages/projection-transform/projection-transform`，
+课程首页第一章“投影变换”由待开放改为可进入。首版只实现点的一次换面和
+两次换面：空间中的 V₁/H₂ 新投影面绕 X₁/X₂ 连续展开，右侧二维投影图同步
+出现新轴、投影点、投影连线和直角关系；支持自动播放、重播与进度拖动。
+
+本轮不修改首页点/线/面、既有投影体系页、立体、截交、AI 教师或云函数。
+课程入口相关新哈希：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `app.json` | `F0DA03115CBF38CA0FEB540B37DA867AD0EFAF026F0840BEC07E4C07C26C8425` |
+| `config/course-catalog.js` | `1E026BC38DFAFBC45E2F6C4BEF1849CECE9790E11B795F0D92D9A91AFBC5C069` |
+
+## 21. 2026-11-29 直角投影定理视频入口
+
+用户明确要求在直角投影定理页新增视频号入口。仅修改该知识点的视频配置、
+页面点击处理、WXML 入口和 WXSS 全宽单行样式；定理内容、C/D 拖动、
+投影判定、Canvas 和课程路由均未改变。
+
+| 文件 | 行数 | SHA-256 |
+| --- | ---: | --- |
+| `pages/right-angle-projection/right-angle-projection.js` | 350 | `BCBC773C864F94A50C02FE46E251CB938B78711D168BB2FBF73437DE190297CB` |
+| `pages/right-angle-projection/right-angle-projection.wxml` | 92 | `42B05EDD3446A59FF7FD48C043A2D2DBC2C8292F08B57D0912180D0078773A5E` |
+| `pages/right-angle-projection/right-angle-projection.wxss` | 296 | `D199812BBEC647229215CA2A4D8FA47668E642D7A8594D12BA2982B400B2D5D4` |
+| `pages/right-angle-projection/right-angle-projection-video.js` | 10 | `ECD685F874A61310700966A24450BBAA77866CC26FBF83650DCC9AF3568D1994` |
+| `scripts/right-angle-projection-check.cjs` | 594 | `B3318A4C36D268BDE3781D540576BEFAB420714B7D8D5D45F8273575F1A4FD2B` |

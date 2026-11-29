@@ -121,3 +121,27 @@ node scripts/run-all.js
 - 触发：用户明确要求删除首页入口、缩小重置按钮并靠右、标题单行显示，以节约高度。
 - 范围：只修改卡片标题操作区和对应样式；不修改 α/β/γ、A/B 几何、Canvas、触摸、重置行为或会话逻辑。
 - 更新后哈希：`triangle-method.wxml = 6746A4285EECDFFD2CE1C6D35F392B14E8858167168F9182E9959425B64C3B4B`；`triangle-method.wxss = 5CD4F958E54CFE9229EAEE0ACEB3622D576D18CCFFB11A9CB211588673FD71B5`。
+
+## 2026-11-29 获授权实长视频入口扩展
+
+- 触发：用户明确要求增加“直角三角形法求一般位置直线实长”视频号入口。
+- 配置：视频号 `sph0p1STvoCwS9h`，内容 ID
+  `export/UzFfBgAAxM6pMCdoChLskszT4DCauF4e-jPFhiNOKaS-lj-v3w`；
+  集中配置于 `pages/triangle-method/triangle-method-video.js`。
+- 交互：入口位于“直角三角形四要素”之后，采用全宽单行布局，左右无留白；
+  点击后通过 `wx.openChannelsActivity({ finderUserName, feedId })` 打开。
+- 边界：不修改实长/倾角计算、A/B 几何、三视图、Canvas 尺寸、端点拖动或重置行为。
+
+当前相关文件哈希：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `pages/triangle-method/triangle-method.js` | `426BA49CCE926E2A2CDEDD5E56840F78614AB0F2E131C8D5D30D45FFA4D61886` |
+| `pages/triangle-method/triangle-method.wxml` | `1771B3688A338CDCD54F7EA08441328DC4BD3F5A6A12CC8FC6E16E7FDBA75AE1` |
+| `pages/triangle-method/triangle-method.wxss` | `2F68563FD6553BFA2039906B552B00C5FB82693869041F616F65A21DF7C19AA5` |
+| `pages/triangle-method/triangle-method-video.js` | `265BC46B75E3E736546BDE6437D8313D1E4F1CAE9586337F23CDB69E2F2B2006` |
+| `scripts/triangle-method-check.cjs` | `0C3BDB0E901BB594D008C0950C04F53887D1F4C3F180C5EC5794662352D8ED62` |
+
+本次验证：`triangle-method-check` `161/161` 通过，并覆盖视频入口重复点击只打开一次；
+几何计算、Canvas、端点拖动、重置、导航和会话生命周期检查均保持通过。
+未执行微信开发者工具、真机播放入口验收。

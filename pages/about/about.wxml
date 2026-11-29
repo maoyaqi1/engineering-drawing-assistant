@@ -1,14 +1,4 @@
 <view class="info-page about-page">
-  <view class="page-topbar">
-    <button
-      class="back-button"
-      bindtap="handleBack"
-      aria-label="返回上一页"
-    >‹ 返回</button>
-    <text class="topbar-title">关于我们</text>
-    <view class="topbar-spacer" aria-hidden="true"></view>
-  </view>
-
   <scroll-view class="info-scroll" scroll-y="{{true}}">
     <view class="info-content">
       <view class="about-hero">
@@ -27,11 +17,7 @@
           <text class="about-index">01</text>
           <text class="about-section-title">这是一款什么样的产品？</text>
         </view>
-        <text
-          wx:for="{{product.introduction}}"
-          wx:key="*this"
-          class="body-paragraph {{index > 0 ? 'paragraph-spaced' : ''}}"
-        >{{item}}</text>
+        <text class="body-paragraph">{{product.introduction}}</text>
       </view>
 
       <view class="about-section">
@@ -55,15 +41,9 @@
       </view>
 
       <view class="about-section version-section">
-        <view class="section-title-row">
+        <view class="section-title-row version-title-row">
           <text class="about-index">03</text>
           <text class="about-section-title">版本与功能</text>
-        </view>
-        <view class="version-head">
-          <view>
-            <text class="version-name">{{product.name}}</text>
-            <text class="version-positioning">{{product.positioning}}</text>
-          </view>
           <text class="version-badge">{{displayVersion}}</text>
         </view>
         <view class="version-block">
@@ -95,17 +75,9 @@
         <text class="version-sync-note">版本和功能随小程序更新同步刷新；发现新版本时会主动提示重启。</text>
       </view>
 
-      <view class="about-section">
-        <view class="section-title-row">
-          <text class="about-index">04</text>
-          <text class="about-section-title">关于开发团队</text>
-        </view>
-        <text class="team-copy">{{product.teamIntroduction}}</text>
-      </view>
-
       <view class="about-section contact-section">
         <view class="section-title-row">
-          <text class="about-index">05</text>
+          <text class="about-index">04</text>
           <text class="about-section-title">联系我们</text>
         </view>
         <view class="contact-list">
@@ -136,11 +108,6 @@
         >部分公开联系渠道尚未配置，未配置项不会显示为可点击入口。</text>
       </view>
 
-      <button
-        class="home-return-button"
-        bindtap="handleBack"
-        aria-label="返回课程首页"
-      >返回课程首页</button>
     </view>
   </scroll-view>
 </view>
