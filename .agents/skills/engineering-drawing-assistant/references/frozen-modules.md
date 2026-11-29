@@ -251,8 +251,8 @@
 **范围**：`v2.0.0` 学生端根入口、29 个已注册页面、`config/`、`utils/`、
 `templates/`、`styles/`、`scripts/`、当前需求规格、系统测试用例、交接说明和项目事实。
 
-**基线**：`student-product-2026-11-29`，产品版本 `v2.0.0`，Git 上游
-`v1.9.0 = 4ccfc33`。产品行为与正式发布决策见
+**基线**：`student-product-2026-11-29`，产品版本 `v2.0.0`，冻结提交
+`049935b`，Git 上游 `v1.9.0 = 4ccfc33`，tag `v2.0.0`。产品行为与正式发布决策见
 `docs/freeze-v2.0.0-2026-11-29.md`；文件哈希见
 `docs/freeze-student-product-2026-11-29.sha256`。
 
